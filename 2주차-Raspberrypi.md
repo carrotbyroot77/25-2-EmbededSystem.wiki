@@ -11,7 +11,7 @@
 
 ## 2. 모델 비교
 - Raspberry Pi 3 B+, **Raspberry Pi 4 B**, Raspberry Pi CM4)
-- 주요사양: Soc(그래픽카드가 들어있음), CPU, GPU, RAM, eMMC,GPIO, Ethernet,Wifi, Bluethooth, USB 등.
+- 주요사양: Soc(**System on Chip** 그래픽카드가 들어있음), CPU, GPU, RAM, eMMC,GPIO, Ethernet,Wifi, Bluethooth, USB 등.
 - 실습용으로는 메모리 8G 인 라즈베리파이 4 B 모델로 충분
 - 4(오디오잭있다), 
     - 5(PCIe- 고속 전송 가능_컴퓨터 시스템에서 널리 사용되는 표준 인터페이스)
