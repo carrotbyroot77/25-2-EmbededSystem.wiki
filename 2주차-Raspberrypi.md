@@ -39,6 +39,24 @@
 저장 장치:HDD 나 SSD를 내장하고 있지 않음 <br>
 대신, SD카드(B+, 2 B+ 모델은 Micro SD Card 사용) <br>
 
+edge 디바이스는 우리에게 가장 가까운 모델이라고 함<br>
+edge computing(중요한 이슈)
+
+모델별 Ram 변화(소프트웨어 배열 크기, Edge AI등에 고려)
+- 256 MB(모델 A와 A+, 구형 모델 B)
+- 512 MB(라즈베리파이 1 B 와 B+)
+- 000 작성중
+
+### 라즈베리 간소 VS 최고 사양
+
+
 ## 라즈베리 IoT 사용 예(도어벨 sns로 사용)
 네이버 클라우드 IoT Core(CES2020)
 - Naver Cloud Platform
+    - [순서1] Raspberry Pi에 버튼을 연결해서 누르는 이벤트 발생시, 클라우드 IoT Core로 메세지 전달
+    - [순서2] 버튼 이벤트 처리 규칙에 다라 클라우드 함수의 액션 실행
+    - [순서3] SENS(Simple Easy Notification Service) API
+
+등등등<br>
+
+##
