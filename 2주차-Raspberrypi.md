@@ -143,7 +143,7 @@ edge computing(중요한 이슈)
 # 2️⃣ Raspberry Pi 4 B 실습을 위한 개발 환경 구축
 ## 🔸 2-1. 준비물 
 1. 라즈베리파이 4 B 베이직 키트
-<img width="257" height="196" alt="image" src="https://github.com/user-attachments/assets/608d44d5-a608-4791-b337-3b6bd30fdbe4" />
+<img width="257" height="196" alt="image" src="https://github.com/user-attachments/assets/608d44d5-a608-4791-b337-3b6bd30fdbe4" /><br>
 * 라즈베리파이 4B 본체
 * microSD 카드 (16GB 이상 권장) + 카드리더
 * 전원 (USB-C 어댑터)
