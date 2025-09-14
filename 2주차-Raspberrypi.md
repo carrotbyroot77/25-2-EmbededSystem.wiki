@@ -138,6 +138,8 @@ edge computing(중요한 이슈)
 등등등<br>
 <br>
 
+---
+
 # 2️⃣ Raspberry Pi 4 B 실습을 위한 개발 환경 구축
 ## 🔸 2-1. 준비물 
 1. 라즈베리파이 4 B 베이직 키트
@@ -182,78 +184,142 @@ https://github.com/user-attachments/assets/8f73df9b-e65c-4392-b2eb-65c0c287a909
 * 전원 연결→ 라즈베리파이가 부팅되면 자동으로 설정한 Wi-Fi(또는 핫스팟)에 연결됨.
     * 전원 점등 시, 위의 영상과 같이 (1)빨간색등과 초록등 같이 켜져 있다가 (2)초록등이 간헐적 점멸하고 (3)나중에는 빨간색 등만 불이 켜져 있어야 함
 * 노트북도 같은 네트워크(동일 Wi-Fi/핫스팟)에 연결해야 함.
-
 <br>
 
-## 🔸 2-4. 라즈베리파이 IP 주소 확인
+## 🔸 2-4. 라즈베리파이 IP 주소 확인 (저는 공유기에 랜선 연결해서 wifi 로 진행했습니다)
+![1000011288](https://github.com/user-attachments/assets/e643a40f-8ff0-40a4-953d-91177a57d104)
 
-* 방법 1: 스마트폰 핫스팟의 **연결 기기 목록**에서 확인.
-* 방법 2: 공유기 관리자 페이지에서 확인.
-* 방법 3 (노트북):
+1. 라즈베리파이에 직접 확인:
+```bash
+   hostname -I
+````
 
-  ```bash
-  # 같은 네트워크에서 라즈베리파이 검색
-  ping raspberrypi.local
-  ```
+→ `192.168.x.x` 형태 출력
 
-  → 응답이 오면 `raspberrypi.local`로 바로 접속 가능.
+2. 공유기 관리자 페이지 → 연결된 기기 목록에서 `raspberrypi` 확인
+  → 'DHCP서버설정'에서 '검색된 IP주소 정보'를 보면 현재 네트워크에 연결된 장치 목록 확인 가능
+
+![1000011289](https://github.com/user-attachments/assets/ad0e69d5-b46a-41c3-b533-bfd34e370efa)
+
+
+3. 노트북에서 확인 (Windows PowerShell):
+
+```powershell
+   arp -a
+```
+아니면<br>
+```cmd
+ipconfig
+```
 
 <br>
 
 ## 🔸 2-5. SSH 원격 접속
 
-노트북 터미널(Windows → PowerShell, Mac/Linux → Terminal)에서:
+1. **PuTTY 실행**
 
-```bash
-ssh pi@raspberrypi.local
-# 또는
-ssh pi@<라즈베리파이_IP주소>
-```
+   * Host Name → `라즈베리파이 IP 주소` (예: `192.168.0.14`)
+   * Port → `22`
+   * Connection type → `SSH`
 
-👉 기본 계정은 `pi`, 비밀번호는 OS 설정 시 지정한 값.
+<img width="301" height="269" alt="2  putty 창 사진" src="https://github.com/user-attachments/assets/47da4d7e-8de6-4ad5-85ef-9be6688b8e8e" />
+
+
+2. 첫 연결 시 보안 경고창 → **Accept** 선택
+<img width="341" height="205" alt="뭐지" src="https://github.com/user-attachments/assets/df2f1bb5-fd16-463e-a1fa-e8a6bb2b93d4" />
+
+3. 로그인
+
+   * Username: `pi`
+   * Password: OS 설치 시 설정한 값 (기본은 `raspberry`)
+<br>
+<img width="413" height="261" alt="로그인 된 화면" src="https://github.com/user-attachments/assets/445ad96d-dbfe-48f0-8e42-09d50db7d477" />
+
+
+## 🔸 2-6. config.txt 수정 (VNC용 해상도 강제)
+
+
+최신 OS에서는 설정 파일이 `/boot/config.txt` → `/boot/firmware/config.txt`로 변경됨.
+<img width="413" height="261" alt="sudo nano" src="https://github.com/user-attachments/assets/6facebae-f25a-48dd-85af-3cb779ca5e2b" />
+
+1. 파일 열기
+
+   ```bash
+   sudo nano /boot/firmware/config.txt
+   ```
+
+2. 맨 아래 `[all]` 밑에 추가
+
+   ```txt
+   [all]
+   hdmi_force_hotplug=1
+   hdmi_group=2
+   hdmi_mode=82
+   ```
+
+   * `hdmi_force_hotplug=1` : 모니터 없어도 HDMI 출력 강제
+   * `hdmi_group=2` : DMT (PC 모니터 모드)
+   * `hdmi_mode=82` : 1920x1080 @ 60Hz
+
+<img width="413" height="261" alt="display 직접 지정" src="https://github.com/user-attachments/assets/a64c031e-2e8b-4c5a-b892-ff093ebdb2a1" />
+
+3. 저장: `Ctrl + O` → Enter → `Ctrl + X`
+
+4. 재부팅
+
+   ```bash
+   sudo reboot
+   ```
+<img width="413" height="261" alt="저장하고 종료" src="https://github.com/user-attachments/assets/476ce7c4-9533-4c51-83e5-81dd6d33b9a9" />
+
 
 <br>
 
-## 🔸 2-6. 기본 업데이트 및 개발환경 세팅
+
+## 🔸 2-7. VNC 활성화
+
+재부팅 후 SSH 접속 →
 
 ```bash
-sudo apt update && sudo apt upgrade -y
+sudo raspi-config
 ```
 
-### 필수 패키지
-
-```bash
-sudo apt install git python3 python3-pip build-essential -y
-```
-
-### 편리한 도구
-
-```bash
-sudo apt install vim htop net-tools -y
-```
-
-### (선택) VS Code 원격 개발
-
-* 노트북에 **VS Code + Remote SSH 확장** 설치.
-* SSH로 라즈베리파이에 접속해 코드 작성/실행 가능.
+1. `3. Interface Options → P3 VNC → Enable`
+2. 해상도는 이미 config.txt에서 지정했으므로 그대로 사용
+3. 재부팅
+<img width="413" height="261" alt="vnc 옵션" src="https://github.com/user-attachments/assets/23c2e585-d927-4db3-a75b-75f4c25e1a97" />
+<img width="413" height="261" alt="선택1" src="https://github.com/user-attachments/assets/0cb66a60-bdfd-48cf-aa8b-477a370ec354" />
+<img width="413" height="261" alt="선택2" src="https://github.com/user-attachments/assets/f44a354c-2ac7-4a91-838f-f53fb1949577" />
+<img width="413" height="261" alt="적용됨" src="https://github.com/user-attachments/assets/82f16e71-b900-4fd1-b3f8-9bc0a3321dca" />
 
 <br>
 
-## 🔸 2-7. 원격 접속 확장 (선택)
+## 🔸 2-8. VNC Viewer 접속
+<img width="309" height="242" alt="vnc viewer 다운로드 완료" src="https://github.com/user-attachments/assets/906ab2bf-802b-4473-9eda-0f43ac56af00" />
+VNC 다운로드 이후에,
 
-* **VNC 활성화**: GUI 환경 원격 제어
+<br>
 
-  ```bash
-  sudo raspi-config
-  → Interface Options → VNC → Enable
-  ```
+1. [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) 실행
+2. Address → 라즈베리파이 IP 주소 입력 (예: `192.168.0.14`)
+<img width="255" height="175" alt="경고창" src="https://github.com/user-attachments/assets/e1d90d07-aedd-4725-8411-1be7f66f9d9f" />
+- 무시해도 된다.
 
-  → 이후 VNC Viewer로 접속.
-* **Jupyter Notebook 설치**: 데이터 분석/머신러닝 학습용
+3. Username / Password 입력
 
-  ```bash
-  pip3 install jupyter
-  jupyter notebook --ip=0.0.0.0 --no-browser
-  ```
+   * Username: `pi`
+   * Password: 설정한 비밀번호
+<img width="251" height="188" alt="vnc 팝업 창 로그인" src="https://github.com/user-attachments/assets/e786455b-4b8d-4764-84cf-48d07e57f1a2" />
+
+
+4. 접속 성공 → 라즈베리파이 데스크톱 화면 확인 가능 🎉
+<img width="875" height="511" alt="vnc 활성 화면" src="https://github.com/user-attachments/assets/1c64c752-2b2d-453d-8c2a-6c0c81c04e4a" />
+<br>
 
 ---
+# 3️⃣ 후기 및 느낀점
+
+이번 실습에서는 모니터 없이 라즈베리파이 4B를 원격으로 접속하는 개발 환경을 구축하였다.  
+특히 (1)IP 주소 확인과 (2) config.txt 수정 과정에서 시행착오가 있었고, (3)display 해상도 변경하는 과정을 통해 설정 파일 위치가 최신 os 버전이 과거의 버전과는 달라졌다는 점을 직접 확인할 수 있었다.  
+환경 세팅이 어려웠어도 성공하고 나니, VNC Viewer를 통해 모니터 없이도 GUI 환경에 접속할 수 있다는 게 더 흥미롭고 재밌게 느껴졌다.
+앞으로의 수업이 기대된다.
