@@ -139,3 +139,35 @@ edge computing(중요한 이슈)
 <br>
 
 # 2️⃣ Raspberry Pi 4 B 실습을 위한 개발 환경 구축
+## 🔸 2-1. 준비물 
+1. 라즈베리파이 4 B 베이직 키트
+<img width="257" height="196" alt="image" src="https://github.com/user-attachments/assets/608d44d5-a608-4791-b337-3b6bd30fdbe4" />
+* 라즈베리파이 4B 본체
+* microSD 카드 (16GB 이상 권장) + 카드리더
+* 전원 (USB-C 어댑터)
+* 핀선
+* 캠(usb 타입)
+* 랜선<br>
+
+2. raspberry pi imager 최신버전
+3. putty 설치
+4. VNC Viewer 설치
+5. 인터넷 (공유기 Wi-Fi or 스마트폰 핫스팟)
+6. 노트북 (Windows/Mac/Linux)
+
+## 🔸 2-2. 운영체제(OS) 설치
+1. [[Raspberry Pi Imager](https://www.raspberrypi.com/software/)](https://www.raspberrypi.com/software/) 설치 (노트북에).
+2. microSD 카드를 꽂고 Imager 실행.
+3. **OS 선택**:
+
+   * 일반적으로 👉 `Raspberry Pi OS (32-bit, with desktop)` 또는 `Lite (GUI 없음, 가벼움)`
+   * Raspberry Pi OS(64-bit) 권장 도 괜찮음
+4. **저장장치 선택**: microSD 카드 지정.
+5. ⚙️ (고급 설정 버튼, `Ctrl+Shift+X`) → 여기서 중요한 설정!
+
+   * **호스트네임**: 예) `raspberrypi`
+   * **Enable SSH** 체크 (비밀번호 인증 or 공개키 인증)
+   * **Wi-Fi 설정**: SSID(와이파이 이름), 패스워드, 지역(예: KR) 입력
+   * **기본 계정/비밀번호** 설정 (보안 주의)
+6. 저장 후 microSD 카드에 굽기 → 완료되면 라즈베리에 꽂기.
+
