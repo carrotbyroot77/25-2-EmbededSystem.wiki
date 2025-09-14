@@ -9,7 +9,7 @@
 
 ## 250908 | 2주차
 - [2주차 Raspberrypi](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/2%EC%A3%BC%EC%B0%A8-Raspberrypi)
-    - Raspberry Pi 디바이스와 IoT<br>
+    - 개요: Raspberry Pi 디바이스와 IoT<br>
     - Raspberry Pi 4 B 실습을 위한 개발 환경 구축<br>
 <br>
 <br>
