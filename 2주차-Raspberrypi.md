@@ -104,10 +104,10 @@ edge computing(중요한 이슈)
 <br>
 
 - 라즈베리파이 Zero 2 W (간소 버전)
-    - <img src="https://www.raspberrypi.com/documentation/computers/images/zero2.webp" width="350">
+    - <img width="321" height="157" alt="image" src="https://github.com/user-attachments/assets/ba0b9181-cf9a-4ef5-98a7-adaa37dd8e4f" />
 
 - 라즈베리파이 5 (최고 사양)
-    - <img src="https://www.raspberrypi.com/documentation/computers/images/pi5.webp" width="350"><br>
+    - <img width="262" height="192" alt="image" src="https://github.com/user-attachments/assets/2b065700-1d27-449a-8af2-1ca2a96a51f4" />
 <br>
 
 
