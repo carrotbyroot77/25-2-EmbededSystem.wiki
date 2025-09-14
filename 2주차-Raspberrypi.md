@@ -154,6 +154,7 @@ edge computing(중요한 이슈)
 4. VNC Viewer 설치
 5. 인터넷 (공유기 Wi-Fi or 스마트폰 핫스팟)
 6. 노트북 (Windows/Mac/Linux)
+<br>
 
 ## 🔸 2-2. 운영체제(OS) 설치
 1. [[Raspberry Pi Imager](https://www.raspberrypi.com/software/)](https://www.raspberrypi.com/software/) 설치 (노트북에).
@@ -161,13 +162,93 @@ edge computing(중요한 이슈)
 3. **OS 선택**:
 
    * 일반적으로 👉 `Raspberry Pi OS (32-bit, with desktop)` 또는 `Lite (GUI 없음, 가벼움)`
-   * Raspberry Pi OS(64-bit) 권장 도 괜찮음
+   * `Raspberry Pi OS(64-bit) 권장` 도 괜찮음
 4. **저장장치 선택**: microSD 카드 지정.
 5. ⚙️ (고급 설정 버튼, `Ctrl+Shift+X`) → 여기서 중요한 설정!
 
    * **호스트네임**: 예) `raspberrypi`
    * **Enable SSH** 체크 (비밀번호 인증 or 공개키 인증)
-   * **Wi-Fi 설정**: SSID(와이파이 이름), 패스워드, 지역(예: KR) 입력
+   * **Wi-Fi 설정**: SSID(와이파이 이름), 패스워드, 지역(예: GB(영국)) 입력
    * **기본 계정/비밀번호** 설정 (보안 주의)
 6. 저장 후 microSD 카드에 굽기 → 완료되면 라즈베리에 꽂기.
+<br>
 
+## 🔸 2-3. 라즈베리파이 전원 연결 및 네트워크 접속
+
+* 전원 연결 → 라즈베리파이가 부팅되면 자동으로 설정한 Wi-Fi(또는 핫스팟)에 연결됨.
+* 노트북도 같은 네트워크(동일 Wi-Fi/핫스팟)에 연결해야 함.
+
+<br>
+
+## 🔸 2-4. 라즈베리파이 IP 주소 확인
+
+* 방법 1: 스마트폰 핫스팟의 **연결 기기 목록**에서 확인.
+* 방법 2: 공유기 관리자 페이지에서 확인.
+* 방법 3 (노트북):
+
+  ```bash
+  # 같은 네트워크에서 라즈베리파이 검색
+  ping raspberrypi.local
+  ```
+
+  → 응답이 오면 `raspberrypi.local`로 바로 접속 가능.
+
+<br>
+
+## 🔸 2-5. SSH 원격 접속
+
+노트북 터미널(Windows → PowerShell, Mac/Linux → Terminal)에서:
+
+```bash
+ssh pi@raspberrypi.local
+# 또는
+ssh pi@<라즈베리파이_IP주소>
+```
+
+👉 기본 계정은 `pi`, 비밀번호는 OS 설정 시 지정한 값.
+
+<br>
+
+## 🔸 2-6. 기본 업데이트 및 개발환경 세팅
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+### 필수 패키지
+
+```bash
+sudo apt install git python3 python3-pip build-essential -y
+```
+
+### 편리한 도구
+
+```bash
+sudo apt install vim htop net-tools -y
+```
+
+### (선택) VS Code 원격 개발
+
+* 노트북에 **VS Code + Remote SSH 확장** 설치.
+* SSH로 라즈베리파이에 접속해 코드 작성/실행 가능.
+
+<br>
+
+## 🔸 2-7. 원격 접속 확장 (선택)
+
+* **VNC 활성화**: GUI 환경 원격 제어
+
+  ```bash
+  sudo raspi-config
+  → Interface Options → VNC → Enable
+  ```
+
+  → 이후 VNC Viewer로 접속.
+* **Jupyter Notebook 설치**: 데이터 분석/머신러닝 학습용
+
+  ```bash
+  pip3 install jupyter
+  jupyter notebook --ip=0.0.0.0 --no-browser
+  ```
+
+---
