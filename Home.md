@@ -1,1 +1,15 @@
-Welcome to the 25-2-EmbededSystem wiki!
+# 25-2학기 '임베디드시스템' 과목
+
+## 250901 | 1주차
+- [1주차](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/1%EC%A3%BC%EC%B0%A8)
+    - ot 진행
+    - 임베디드 시스템 및 장비<br>
+<br>
+<br>
+
+## 250908 | 2주차
+- [2주차 Raspberrypi](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/2%EC%A3%BC%EC%B0%A8-Raspberrypi)
+    - Raspberry Pi 디바이스와 IoT<br>
+    - Raspberry Pi 4 B 실습을 위한 개발 환경 구축<br>
+<br>
+<br>
