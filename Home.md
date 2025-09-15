@@ -14,3 +14,9 @@
     - 후기 및 느낀점<br>
 <br>
 <br>
+
+## 250915 | 3주차
+- [3주차 리눅스](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/3%EC%A3%BC%EC%B0%A8-%EB%A6%AC%EB%88%85%EC%8A%A4)
+    -  <br>
+<br>
+<br>
