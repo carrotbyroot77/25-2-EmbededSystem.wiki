@@ -78,6 +78,11 @@
 * **GPIO12 (물리 32번)** → LED 긴 다리(양극, +)
 * LED 짧은 다리(음극, -) → 저항 → GND (물리 6번 등)
 
+<img src="https://github.com/user-attachments/assets/e4785588-3d97-4c29-886a-fd45a04a611d" width="300" alt="회로도"/>
+
+<img src="https://github.com/user-attachments/assets/b8fbbc37-5ab3-444d-b196-670bf24a2967" width="300" alt="회로도"/>
+
+
 #### 코드
 
 ```python
@@ -97,7 +102,10 @@ while True:
     else:
         print("0 또는 1만 입력하세요.")
 ```
-<img width="1920" height="1030" alt="1-1 코드 실행 화면 (대기)" src="https://github.com/user-attachments/assets/c97b75ae-80e9-4666-86bc-a0835163fa6c" style="width:90%; height:90%;"/>
+
+<img width="800" alt="1-1 코드 실행 화면 (대기)" src="https://github.com/user-attachments/assets/b99be70f-6f40-4d67-8d3c-ddb86ba77094" />
+
+
 
 #### 실행 및 결과
 
@@ -108,6 +116,7 @@ python led_example1.py
 * `1` 입력 → LED 켜짐
 * `0` 입력 → LED 꺼짐
 * `q` 입력 → 프로그램 종료
+
 
 👉 첫 번째 실습을 통해 라즈베리파이 GPIO의 출력 제어 기본기를 익힌다.<br>
 
@@ -120,6 +129,7 @@ python led_example1.py
 * 이 문제를 해결하기 위해 **내부 Pull-up 저항**을 활성화하면, 버튼이 눌리지 않았을 때 HIGH(1), 눌렸을 때 GND와 연결되어 LOW(0)가 입력된다.
 
 #### 회로 연결
+<img width="300" alt="실습 2 도식" src="https://github.com/user-attachments/assets/003acc78-c0c3-4b97-9112-43c9e10f5b16" />
 
 * **버튼 한쪽** → GPIO20 (물리 38번)
 * **버튼 다른쪽** → GND
@@ -146,22 +156,32 @@ button.when_released = led_off
 
 pause()
 ```
+<img width="800" alt="vnc에서 실습1-2 코드 작성 화면" src="https://github.com/user-attachments/assets/da620391-547b-412c-b43b-152f09372afe" />
 
 #### 결과
 
 * 버튼을 누르면 → LED 켜짐
 * 버튼을 놓으면 → LED 꺼짐
 
+![20250928_171632](https://github.com/user-attachments/assets/3760fc57-8b1f-4b71-b3fd-e74507515f5f)
+
+
 👉 Pull-up 저항 개념과 버튼 입력 처리를 이해할 수 있다.<br>
 <br>
 
 ## 🔸 3-3. LED 실습 3_Pull-down 저항 예시
+
+### 점프선 부족으로 작동하지 않았습니다!! 이후 점프선 수령 후 다시 수정해서 결과 영상 올리겠습니다!!
+
 #### 원리
 
 * Pull-down 저항은 버튼이 눌리지 않았을 때 GPIO가 GND에 연결되어 LOW(0), 버튼을 누르면 HIGH(1)을 읽는다.
 * 이 방식은 “기본값 = 0, 버튼 누를 때 = 1” 로 동작한다.
 
 #### 회로 연결
+
+<img src="https://github.com/user-attachments/assets/5f82cc13-1cec-4f81-a58c-285a741bffb9" width="300" alt="회로도"/>
+<img src="https://github.com/user-attachments/assets/b174ccb9-1890-4547-8ae4-c239de633b87" width="300" alt="회로도"/>
 
 * **버튼 한쪽** → GPIO2 (물리 3번)
 * **버튼 다른쪽** → 3.3V
@@ -189,6 +209,7 @@ button.when_released = led_off
 pause()
 ```
 
+
 #### 결과
 
 * 버튼 누름 → LED ON
@@ -212,9 +233,16 @@ pause()
 
 #### 회로 연결
 
+
+
+<img src="https://github.com/user-attachments/assets/e3cb16e1-2435-499e-aec0-cee1803fa134" width="300" alt="회로도"/>
+
+<img src="https://github.com/user-attachments/assets/9adab523-e312-4923-9104-96eed5a6cd3d" width="300" alt="회로도"/>
+
 * DHT11 VCC → 3.3V
 * DHT11 GND → GND
 * DHT11 DATA → GPIO4 (물리 7번)
+
 
 #### 코드
 
@@ -236,10 +264,23 @@ while True:
         print("읽기 오류:", e)
         time.sleep(2)
 ```
+<img width="800" alt="실습2 (5)" src="https://github.com/user-attachments/assets/c81f06c4-924e-4103-a437-427f7c71eb81" />
+
+
+#### VNC 안에서 터미널 python 및 필요 파일 설치하기
+<img width="500" alt="실습2 (1)" src="https://github.com/user-attachments/assets/c62aa5a8-8ded-4ea6-a7c5-d0ef6c2ed04e" />
+<br>
+
+<img width="500" alt="실습2 (2)" src="https://github.com/user-attachments/assets/98c6f62a-6e19-4e44-a98a-95948c7b69bb" />
+<br>
+
+<img width="500" alt="실습2 (3)" src="https://github.com/user-attachments/assets/6dfd21ba-6db5-42f6-9ea3-251baf7ec95b" />
 
 #### 결과
 
 * 터미널에 2초마다 온도와 습도 값 출력
+<img width="558" height="413" alt="실습2 (6)" src="https://github.com/user-attachments/assets/83f29a46-02bb-47c0-9455-396d7ca447ef" />
+
 
 <br>
 
@@ -286,11 +327,15 @@ while True:
         time.sleep(2)
     except KeyboardInterrupt:
         break
+
 ```
+
 
 #### 결과
 
 * 터미널에 온습도 값이 출력되고, 동시에 matplotlib 창에서 그래프가 실시간으로 업데이트 된다.
+<img width="800" alt="실습2 시각화" src="https://github.com/user-attachments/assets/11b2f2dc-c86f-4118-a8c9-2e561d1c4262" />
+
 
 ## 🛠 문제 해결 모음
 
