@@ -125,15 +125,18 @@
 # 3️⃣ 실습 1 : LED
 <img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
 
-
-## 🔸 3-1. LED 실습 1_GPIO 라이브러리 사용
 ## 🔸 3-1. LED 실습 1_GPIO 라이브러리 사용
 <br>
+## 🔸 3-2. LED 실습 2_Pull-up 저항 예시
+<br>
+## 🔸 3-3. LED 실습 3_Pull-down 저항 예시
+<br>
+
 <br>
 
 ---
 
-# 4️⃣ 4주차 이론 개요
+# 4️⃣ 실습 2: DHT 11
 <img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
 
 
