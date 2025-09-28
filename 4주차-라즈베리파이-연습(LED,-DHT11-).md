@@ -11,6 +11,10 @@
 > 4. 실습 2: DHT 11 <br>
 > 5. 후기 및 느낀점
 
+<br>
+<br>
+---
+
 # 1️⃣ 4주차 이론 개요
 <img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
 
