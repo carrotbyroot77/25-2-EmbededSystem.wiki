@@ -9,6 +9,8 @@
 > &nbsp;&nbsp;&nbsp;&nbsp; ◆ 3-2. LED 실습 2_Pull-up 저항 예시 <br>
 > &nbsp;&nbsp;&nbsp;&nbsp; ◆ 3-3. LED 실습 3_Pull-down 저항 예시 <br>
 > 4. 실습 2: DHT 11 <br>
+> &nbsp;&nbsp;&nbsp;&nbsp; ◆ 4-1. 센서 연결 및 데이터 출력 <br>
+> &nbsp;&nbsp;&nbsp;&nbsp; ◆ 4-2. 데이터 실시간 그래프 출력(확장) <br>
 > 5. 후기 및 느낀점
 
 <br>
@@ -18,6 +20,7 @@
 
 # 1️⃣ 4주차 이론 개요
 <img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
+이번 주차에서는 라즈베리파이 4B와 센서를 활용하여 다음과 같은 실습을 진행하였다.
 
 
 ## 🔸 1-1. 전기 전자 이론
