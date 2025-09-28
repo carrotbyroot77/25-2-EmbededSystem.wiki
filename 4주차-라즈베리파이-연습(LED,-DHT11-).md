@@ -117,6 +117,9 @@ python led_example1.py
 * `0` 입력 → LED 꺼짐
 * `q` 입력 → 프로그램 종료
 
+https://github.com/user-attachments/assets/44e72640-d497-4336-90d0-03fc60569134
+
+
 
 👉 첫 번째 실습을 통해 라즈베리파이 GPIO의 출력 제어 기본기를 익힌다.<br>
 
