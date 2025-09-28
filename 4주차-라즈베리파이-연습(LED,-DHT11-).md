@@ -55,7 +55,6 @@
 <br>
 
 # 3️⃣ 실습 1 : LED
-<img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
 
 ## 🔸 3-1. LED 실습 1_GPIO 라이브러리 사용
 <br>
@@ -69,7 +68,7 @@
 ---
 
 # 4️⃣ 실습 2: DHT 11
-<img width="389" height="129" alt="image" src="https://github.com/user-attach> ments/assets/f76fafb1-8d33-4413-bf3e-d00b9af30570" />
+
 
 
 ## 🔸 1-1. 전기 전자 이론
