@@ -24,3 +24,8 @@
 - [4주차 라즈베리파이 연습(LED, DHT11 )](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/4%EC%A3%BC%EC%B0%A8-%EB%9D%BC%EC%A6%88%EB%B2%A0%EB%A6%AC%ED%8C%8C%EC%9D%B4-%EC%97%B0%EC%8A%B5(LED,-DHT11-))
 <br>
 <br>
+
+## 250929 | 5주차
+- 
+<br>
+<br>
