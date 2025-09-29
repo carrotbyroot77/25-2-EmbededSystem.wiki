@@ -26,6 +26,6 @@
 <br>
 
 ## 250929 | 5주차
-- 
+- [5주차 : Node‐RED 설치 및 연습](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/5%EC%A3%BC%EC%B0%A8-:-Node%E2%80%90RED-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%97%B0%EC%8A%B5)
 <br>
 <br>
