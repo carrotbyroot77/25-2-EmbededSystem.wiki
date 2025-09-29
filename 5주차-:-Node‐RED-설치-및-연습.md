@@ -27,6 +27,7 @@
 ---
 
 # 2️⃣ 
+
 ## 🔸 2-1. 준비물 
 1. 라즈베리파이 4 B 베이직 키트
 <img width="257" height="196" alt="image" src="https://github.com/user-attachments/assets/608d44d5-a608-4791-b337-3b6bd30fdbe4" /><br>
@@ -47,6 +48,7 @@
 ## 🔸 2-2. 
 
 <br>
+
 ## 🔸 2-3. 
 
 
