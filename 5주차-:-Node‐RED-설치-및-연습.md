@@ -278,9 +278,9 @@ return msg;
 * 결과
 <img width="300" alt="시도1" src="https://github.com/user-attachments/assets/11b5452b-b96e-4fa7-af95-7ba048f32263" />
 
-<img width="300" height="1030" alt="시도2" src="https://github.com/user-attachments/assets/88ff2fe7-9a9a-4418-8949-e59a4cffc35f" />
+<img width="300" alt="시도2" src="https://github.com/user-attachments/assets/88ff2fe7-9a9a-4418-8949-e59a4cffc35f" />
 
-<img width="300" height="1030" alt="시도3" src="https://github.com/user-attachments/assets/607ff904-192d-4e57-9df2-b3ad36c764dc" />
+<img width="300" alt="시도3" src="https://github.com/user-attachments/assets/607ff904-192d-4e57-9df2-b3ad36c764dc" />
 
 ---
 
