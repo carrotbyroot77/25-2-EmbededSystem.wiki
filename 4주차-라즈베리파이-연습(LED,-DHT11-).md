@@ -215,9 +215,11 @@ pause()
 
 ## 🔸 3-3. LED 실습 3_Pull-down 저항 예시
 
-### 점프선 부족으로 작동하지 않았습니다!! 이후 점프선 수령 후 다시 수정해서 결과 영상 올리겠습니다!!
+### 수정완료
 
 #### 원리
+
+스위치가 열렸을 때 입력 핀이 '0'을 유지하도록 하여 플로팅 상태를 방지한다. 
 
 * Pull-down 저항은 버튼이 눌리지 않았을 때 GPIO가 GND에 연결되어 LOW(0), 버튼을 누르면 HIGH(1)을 읽는다.
 * 이 방식은 “기본값 = 0, 버튼 누를 때 = 1” 로 동작한다.
@@ -232,34 +234,42 @@ pause()
 * LED 긴 다리 → GPIO11 (물리 23번)
 * LED 짧은 다리 → 저항 → GND
 
-#### 코드
+#### 회로 연결
+![스크린샷 2024-09-30 235336](https://github.com/user-attachments/assets/01e286aa-1230-4a83-944c-602ea6e2d223)
 
-```python
-from gpiozero import LED, Button
-from signal import pause
-
-led = LED(11)
-button = Button(2, pull_up=False)  # pull-down
-
-def led_on():
-    led.on(); print("버튼 눌림 → LED ON")
-
-def led_off():
-    led.off(); print("버튼 해제 → LED OFF")
-
-button.when_pressed = led_on
-button.when_released = led_off
-
-pause()
+#### 코드 작성
 ```
+from gpiozero import LED
+from gpiozero import Button
+from time import sleep
 
+led = LED(21) # LED 핀 OUTPUT 지정: GPIO 21
+switch = Button(20) # 스위치 핀 INPUT 지정: GPIO 20
+pulldown = LED(16) # 풀다운 핀 OUTPUT 지정: GPIO 16
 
-#### 결과
+# 무한반복
+while True: 
+    pulldown.off() # 풀다운 '0' 유지
+    sleep(0.5) # 0.5초 딜레이
+
+    if switch.is_pressed: # 버튼을 누르지 않을 시 LED OFF
+        led.off()
+        print("switch: off")
+      else: # 버튼을 누르고 있을 때 LED ON
+        led.on()
+        print("switch: on")
+```
+> pulldown.off() 명령으로 GPIO 16번 핀을 '0'으로 유지한다. 이때 스위치가 눌리지 않은 상태에서 입력 핀이 항상 낮은 전압(0)을 읽게 된다. 스위치를 누르면 핀이 높은 상태(1)로 전환되며, LED가 켜진다. 
+
+#### 결과 확인
 
 * 버튼 누름 → LED ON
 * 버튼 놓음 → LED OFF
 
-👉 Pull-down 저항을 통해 입력을 안정적으로 처리하는 방법은 **추후 점프선 새로 수령 후 다시 진행하겠습니다!**. <br>
+
+
+스위치를 누르고 있으면 on, 누르지 않으면 off 되는 것을 확인할 수 있다.<br>
+![실습3](https://github.com/user-attachments/assets/9beb684d-5cfd-4e2d-9f6b-66ba99b665ef)
 
 <br>
 
