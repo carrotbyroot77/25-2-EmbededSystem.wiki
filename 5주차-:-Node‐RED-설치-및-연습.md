@@ -17,7 +17,7 @@
   * [5-3. 플로우 개요](#5-3-플로우-개요)
   * [5-4. 주요 설정](#5-4-주요-설정)
   * [5-5. 테스트](#5-5-테스트)
-  * [5-6. 스크린샷](#5-6-스크린샷)
+  * [5-6. 결과](#5-6-결과)
 * [6) 과제 2 — 타이머 & 카운트다운 알림](#6-과제-2--타이머--카운트다운-알림)
 
   * [6-1. 목표](#6-1-목표)
@@ -25,7 +25,7 @@
   * [6-3. 플로우 개요](#6-3-플로우-개요)
   * [6-4. 주요 설정](#6-4-주요-설정)
   * [6-5. 확장형(선택)](#6-5-확장형선택)
-  * [6-6. 스크린샷](#6-6-스크린샷)
+  * [6-6. 결과](#6-6-결과)
 * [7) 과제 3 — 대문자 변환 & 문자열 필터링](#7-과제-3--대문자-변환--문자열-필터링)
 
   * [7-1. 목표](#7-1-목표)
@@ -33,7 +33,7 @@
   * [7-3. 플로우 개요](#7-3-플로우-개요)
   * [7-4. 주요 설정/코드](#7-4-주요-설정코드)
   * [7-5. 확장 아이디어(선택)](#7-5-확장-아이디어선택)
-  * [7-6. 스크린샷](#7-6-스크린샷)
+  * [7-6. 결과](#7-6-결과)
 * [8) 트러블슈팅 메모](#8-트러블슈팅-메모)
 * [9) 느낀점](#9-후기-및-느낀점)
 
@@ -167,7 +167,7 @@ return msg;
 
 * `/ui`에서 `Seoul,KR` 입력 → **조회** → 결과 문자열 표시 확인
 
-### 5-6. 스크린샷
+### 5-6. 결과
 
 * 대시보드 결과: 
 <img width="400" alt="과제 1 화면" src="https://github.com/user-attachments/assets/0595ee74-f175-45f3-8c2e-9f9d90f229f1" />
@@ -222,10 +222,13 @@ return msg;
 * 1초 간격 **trigger**로 틱을 발생시켜 `ui_text`에 `남은 시간: N초` 표시
 * 취소 버튼(`ui_button`) → `msg.reset=true`를 두 trigger에 연결하여 종료
 
-### 6-6. 스크린샷
+### 6-6. 결과
 
 * 알림 결과 사진
 <img width="500" alt="완성사진" src="https://github.com/user-attachments/assets/750029a4-f6ac-43e5-8cd2-32d82dd921ff" />
+
+![time out](https://github.com/user-attachments/assets/0b13c32c-85f6-4e34-983b-d55dff7f11d4)
+
 
 
 ---
@@ -273,7 +276,7 @@ return msg;
 * `flow.forbidden = ["ERROR","FAIL","BLOCK"]` 배열로 관리하고 대소문자 무시 검사
 * 한쪽이 갱신되면 반대쪽은 `change(msg.payload="")`로 클리어
 
-### 7-6. 스크린샷
+### 7-6. 결과
 
 * 결과
 <img width="300" alt="시도1" src="https://github.com/user-attachments/assets/11b5452b-b96e-4fa7-af95-7ba048f32263" />
@@ -281,6 +284,9 @@ return msg;
 <img width="300" alt="시도2" src="https://github.com/user-attachments/assets/88ff2fe7-9a9a-4418-8949-e59a4cffc35f" />
 
 <img width="300" alt="시도3" src="https://github.com/user-attachments/assets/607ff904-192d-4e57-9df2-b3ad36c764dc" />
+
+![20251012_230611](https://github.com/user-attachments/assets/941a2ed0-43d8-4f4b-9b07-d9fd162a4d8b)
+
 
 ---
 
