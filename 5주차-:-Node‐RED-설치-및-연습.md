@@ -40,7 +40,7 @@
 
 ## 1) 개요
 
-본 문서는 라즈베리 파이에서 **Node-RED**를 설치하고, **대시보드(node-red-dashboard)**를 활용해 다음 3가지 과제를 구현한 실습 기록이다.
+본 문서는 라즈베리 파이에서 **Node-RED**를 설치하고, 대시보드(node-red-dashboard)를 활용해 다음 3가지 과제를 구현한 실습 기록이다.
 
 * 과제 1: 웹 API를 활용한 **실시간 날씨 정보 표시기**
 * 과제 2: **사용자 지정 타이머 및 카운트다운 알림** 시스템
@@ -61,23 +61,44 @@
 
 ### 3-1. Node-RED 설치/업데이트
 
-터미널:
+라즈베리파이 내의 터미널:
 
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/node-red/linux-installers/master/deb/update-nodejs-and-nodered)
 sudo systemctl enable --now nodered.service
 ```
+_설치중_
+<img width="300" alt="라즈베리파이 안에서 nodered 설치" src="https://github.com/user-attachments/assets/578f02a3-7c65-43d9-84c0-8f6925e4248a" />
+
+_설치완료_
+<img width="300" alt="라즈베리파이 안에서 nodered 설치 완료" src="https://github.com/user-attachments/assets/14f37cc1-23a3-48bf-bf5f-f97d694c7f4d" />
+
 
 ### 3-2. 편집기/대시보드 접속
 
 * 편집기: `http://localhost:1880` (파이 자체) 또는 `http://<Pi IP>:1880`
 * 대시보드: `http://<Pi IP>:1880/ui`
 
+<img width="300" alt="chromium 실행하기" src="https://github.com/user-attachments/assets/56b4fc8a-e0e0-4f81-b15b-30cd55efd1d5" />
+
+<img width="300" alt="chromium 실행" src="https://github.com/user-attachments/assets/a27cbe8f-6158-4016-ab29-57830753a122" />
+
+<img width="300" alt="chromium 으로 NodeRed 실행하기" src="https://github.com/user-attachments/assets/ff612199-4b65-4ad8-8d30-5acd8c4f929d" />
+
+
 ### 3-3. 대시보드 노드 설치
 
 편집기 우상단 **≡ → Manage palette → Install** 에서 `node-red-dashboard` 설치
 
 > 보안 메모: 외부 공개 예정이면 **≡ → Settings → adminAuth** 설정 또는 `node-red admin init`으로 계정 보호 권장.
+
+<img width="300" alt="팔레트 관리" src="https://github.com/user-attachments/assets/739b542c-1844-4497-99d2-e2a5c46cb499" />
+
+<img width="300" alt="노드레드 대시보드 설치" src="https://github.com/user-attachments/assets/af015f9a-e640-4daf-a60d-866353d7618f" />
+
+
+<img width="300" alt="real vnc에서 인터넷으로 노드레드대시보드 띄우기" src="https://github.com/user-attachments/assets/d557b97a-b64a-417a-a20b-a7e6802c5239" />
+
 
 ---
 
@@ -106,6 +127,9 @@ sudo systemctl enable --now nodered.service
 [ui_button(조회)] → [function: URL 생성] → [http request]
                                    → [function: JSON 파싱] → [ui_text(현재 날씨)]
 ```
+<img width="500" alt="과제 1 플로우" src="https://github.com/user-attachments/assets/69036ed6-8bdd-4831-b09c-6abc3a12e869" />
+
+
 
 ### 5-4. 주요 설정
 
@@ -145,8 +169,11 @@ return msg;
 
 ### 5-6. 스크린샷
 
-* 편집기 플로우: `images/task1_flow.png`
-* 대시보드 결과: `images/task1_ui.png`
+* 대시보드 결과: 
+<img width="400" alt="과제 1 화면" src="https://github.com/user-attachments/assets/0595ee74-f175-45f3-8c2e-9f9d90f229f1" />
+
+<img width="400" alt="과제 1 화면 버튼 입력 결과" src="https://github.com/user-attachments/assets/f87cad6f-c739-4b66-827c-d58d2d21b9da" />
+
 
 ---
 
@@ -154,7 +181,7 @@ return msg;
 
 ### 6-1. 목표
 
-대시보드에서 **초**를 입력하고 **시작**을 누르면 지정 시간 후 알림이 뜬다. (확장: 1초 간격 남은 시간 표시/취소)
+대시보드에서 초를 입력하고 시작을 누르면 지정 시간 후 알림이 뜬다. (확장: 1초 간격 남은 시간 표시/취소)
 
 ### 6-2. 사용 노드(기본형)
 
@@ -168,6 +195,9 @@ return msg;
 [ui_button(시작)] → [function: msg.delay(ms)] → [trigger: wait msg.delay]
                                                → [ui_notification: "타이머 종료!"]
 ```
+<img width="500" alt="플로우" src="https://github.com/user-attachments/assets/b72fee92-4161-468b-ac30-6f99bd20d483" />
+
+
 
 ### 6-4. 주요 설정
 
@@ -194,8 +224,9 @@ return msg;
 
 ### 6-6. 스크린샷
 
-* 편집기 플로우: `images/task2_flow.png`
-* 알림 토스트: `images/task2_ui.png`
+* 알림 결과 사진
+<img width="500" alt="완성사진" src="https://github.com/user-attachments/assets/750029a4-f6ac-43e5-8cd2-32d82dd921ff" />
+
 
 ---
 
@@ -216,6 +247,9 @@ return msg;
                                            ├─→ [ui_text: Warning]
                                            └─→ [ui_text: Success]
 ```
+
+<img width="500" alt="플로우" src="https://github.com/user-attachments/assets/3597d000-10a1-422e-9a1e-1075e6ce1ac3" />
+
 
 ### 7-4. 주요 설정/코드
 
@@ -241,8 +275,12 @@ return msg;
 
 ### 7-6. 스크린샷
 
-* 플로우: `images/task3_flow.png`
-* `/ui`에서 금지어 포함/미포함 각각 결과: `images/task3_ui_warn.png`, `images/task3_ui_ok.png`
+* 결과
+<img width="300" alt="시도1" src="https://github.com/user-attachments/assets/11b5452b-b96e-4fa7-af95-7ba048f32263" />
+
+<img width="300" height="1030" alt="시도2" src="https://github.com/user-attachments/assets/88ff2fe7-9a9a-4418-8949-e59a4cffc35f" />
+
+<img width="300" height="1030" alt="시도3" src="https://github.com/user-attachments/assets/607ff904-192d-4e57-9df2-b3ad36c764dc" />
 
 ---
 
