@@ -29,3 +29,7 @@
 - [5주차 : Node‐RED 설치 및 연습](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/5%EC%A3%BC%EC%B0%A8-:-Node%E2%80%90RED-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%97%B0%EC%8A%B5)
 <br>
 <br>
+
+## 251013 | 7주차
+- 
+- [개별 프로젝트 계획서 (2종)](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%EA%B0%9C%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2%EC%A2%85))
