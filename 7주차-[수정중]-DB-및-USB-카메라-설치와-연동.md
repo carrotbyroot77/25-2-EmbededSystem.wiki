@@ -471,32 +471,46 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 ### 7-2. 사용 노드
 
-* `inject` (한 번 누를 때마다 새 프레임 요청)
+* inject (한 번 누를 때마다 새 프레임 요청)
 <img width="500" alt="7  타임스탬프 노드" src="https://github.com/user-attachments/assets/2b34c83b-8eff-45f2-be9c-69eb7f6fb796" />
+<br>
+<br>
 
-* `usbcamera` (node-red-contrib-usbcamera)
 
-<img width="500" alt="8  usb 카메라 노드" src="https://github.com/user-attachments/assets/1cce329f-220a-42a4-a744-977aab530044" />
-
+* usbcamera (node-red-contrib-usbcamera)
   * File Mode: **Buffer**
   * Resolution: 640x480
   * 출력: msg.payload = 이미지 버퍼(JPEG)
-* `base64` (이미지 버퍼 → base64 문자열)
-<img width="500" alt="9  base64 노드" src="https://github.com/user-attachments/assets/7cc3d225-5433-4701-b180-efb9078d11d1" />
+<img width="500" alt="8  usb 카메라 노드" src="https://github.com/user-attachments/assets/1cce329f-220a-42a4-a744-977aab530044" />
+<br>
+<br>
 
-* `template` (일반 template; Mustache)
+
+* base64 (이미지 버퍼 → base64 문자열)
+<img width="500" alt="9  base64 노드" src="https://github.com/user-attachments/assets/7cc3d225-5433-4701-b180-efb9078d11d1" />
+<br>
+<br>
+
+
+* template (일반 template; Mustache)
 <img width="500" alt="10  템플릿 펑션 노드" src="https://github.com/user-attachments/assets/9331c9fa-284e-41e5-b9fb-c9da4bc9839c" />
 
   * base64 문자열을 `<img src="data:image/jpeg;base64,...">` 형태의 HTML로 감싸는 역할
-* `ui_template` (Dashboard용 template)
+<br>
+<br>
 
+
+* ui_template (Dashboard용 template)
   * 그 HTML을 실제 대시보드 화면에 렌더링
+<img width="500" alt="11  템플릿 대시보드 노드" src="https://github.com/user-attachments/assets/9f104e70-211f-49b2-946b-8bef10f5500b" />
+<br>
+<br>
+
 * (참고용) `image preview` 노드
-<img width="500" alt="12 이미지 프리뷰 노드" src="https://github.com/user-attachments/assets/5faf11b0-1d4b-4f92-a6d7-e07f311213a7" />
-
-
   * 일부 버전에서는 버퍼/경로를 미리보여 주지만, 우리 환경에서는 버퍼 타입 차이로 미리보기가 안 떴음
   * 대신 Dashboard에서 정상 표시됨
+<img width="500" alt="12 이미지 프리뷰 노드" src="https://github.com/user-attachments/assets/5faf11b0-1d4b-4f92-a6d7-e07f311213a7" />
+<br>
 
 ### 7-3. 플로우 개요
 
