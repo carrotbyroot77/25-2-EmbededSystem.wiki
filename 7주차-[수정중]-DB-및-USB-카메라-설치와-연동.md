@@ -584,7 +584,7 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 * `image preview` 노드는 교수님 영상 화면에서는 실시간 썸네일처럼 보였지만,
 * 내 환경에서는 `usbcamera`를 Buffer 모드로 쓰고 base64 변환까지 거치면서 타입이 바뀌었다.
-* 해당 버전의 preview 노드는 우리가 보내는 형태(Buffer or data URL)를 자동으로 표시하지 못해 빈 상태로 남았다.
+* 해당 버전의 preview 노드는 앞선 노드가 보내는 형태(Buffer or data URL)를 자동으로 표시하지 못해 빈 상태로 남았다.
 
 ---
 
