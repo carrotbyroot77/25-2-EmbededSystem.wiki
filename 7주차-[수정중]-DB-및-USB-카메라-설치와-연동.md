@@ -85,12 +85,18 @@ sudo apt-get install mariadb-server
 sudo service mysql start
 sudo service mysql status
 ```
+<img width="500" alt="1  라즈베리파이 cmd에서 mariadb 설치" src="https://github.com/user-attachments/assets/ca905ded-ce72-47e3-96dc-e40548028418" />
+
+<img width="500" alt="1  라즈베리파이 cmd에서 mysql 서비스 시작_q로 빠져나오기" src="https://github.com/user-attachments/assets/2e6b2853-60c4-4349-b569-7e2402d2e2b3" />
 
 MariaDB CLI 접속:
 
 ```bash
 sudo mariadb
 ```
+<img width="500" alt="3  ﻿udo mysql –u root –p 입력해서 root 로 로그인_초기 비번 공란" src="https://github.com/user-attachments/assets/731300db-d559-4789-abb5-0ccec306e2ff" />
+
+
 
 DB와 계정을 준비:
 
@@ -105,13 +111,19 @@ CREATE USER 'raspi_user'@'%' IDENTIFIED BY '1q2w3e4r';
 GRANT ALL PRIVILEGES ON raspi_dht11.* TO 'raspi_user'@'%';
 FLUSH PRIVILEGES;
 ```
+<img width="500" alt="5  권한 주기 및 적용 " src="https://github.com/user-attachments/assets/092a8762-2553-4c00-95f5-88ec8ac95e35" />
 
-이제 일반 사용자로 로그인 가능:
+* 이제 일반 사용자로 로그인 가능:
+<img width="500" alt="6  raspi_user 정상 작동화면" src="https://github.com/user-attachments/assets/06044e74-81e1-4775-911f-f0e617b34d9e" />
 
 ```bash
 mysql -u raspi_user -p
 (비밀번호: 1q2w3e4r)
 ```
+
+* 준비 된 상태
+<img width="500" alt="7  MariaDB rapi_dht11  이렇게 됨" src="https://github.com/user-attachments/assets/eb98f23b-e0d6-461d-b8ed-53144c88c340" />
+
 
 ### 3-2. Node-RED / Dashboard / 기타 노드 설치
 
@@ -142,6 +154,8 @@ Node-RED 편집기 오른쪽 상단 메뉴 → **팔레트 관리(Manage palette
 lsusb
 ls /dev/video*
 ```
+<img width="500" alt="4  라즈베리파이가 USB 카메라를 잘 인식하는지 확인 (1) 디바이스 인식여부 및 (2) 비디오 장치 확인" src="https://github.com/user-attachments/assets/83e28eda-7274-49fe-b0b3-8c60eb912966" />
+
 
 `/dev/video0` 등 장치가 보이면 정상.
 
@@ -152,6 +166,9 @@ sudo apt-get install fswebcam
 mkdir -p /home/pi/capture
 fswebcam -d /dev/video0 -r 640x480 --no-banner /home/pi/capture/test.jpg
 ```
+
+<img width="500" alt="5  캡처 도구 설치 (fswebcam)" src="https://github.com/user-attachments/assets/6a762e8f-594b-49f5-a026-0671df76af2d" />
+
 
 이건 Node-RED 외부에서 직접 찍는 백업 방식.
 (실습 본편은 Node-RED `usbcamera` 노드로 캡처했기 때문에 fswebcam은 보조 용도.)
@@ -185,6 +202,8 @@ CREATE TABLE collect_data (
     humidity      FLOAT
 );
 ```
+* 테이블 만들고 확인해보기
+<img width="500" alt="8  테이블 만들고 확인하기" src="https://github.com/user-attachments/assets/db5aba60-2722-43be-a9ab-0cc7be59eb8d" />
 
 예시 INSERT (Node-RED가 자동으로 수행하기 전 수동 테스트):
 
@@ -208,6 +227,12 @@ SELECT * FROM collect_data;
 ```
 
 이 값은 실제 DHT11 센서에서 읽은 온도/습도 값을 Node-RED가 SQL INSERT 해서 쌓은 결과다.
+
+* 리셋 상태는 이렇게
+<img width="500" alt="9 DESCRIBE collect_data;" src="https://github.com/user-attachments/assets/0c947789-b126-4758-86d5-4eff899b939e" />
+<img width="500" alt="10  센서에서 새 데이터 넣을 준비 완료 상태로 리셋" src="https://github.com/user-attachments/assets/913385a9-8273-4bc1-9063-61a186a0037d" />
+
+
 
 ### 4-3. 카메라 캡처 테이블 cam_capture (확장용)
 
@@ -247,7 +272,17 @@ CREATE TABLE cam_capture (
 * `function` (INSERT SQL 문자열 생성)
 * `mysql` (node-red-node-mysql, raspi_user로 DB 접속)
 
+* 노드 플로우 설계 전 추가 노드 설치
+    * my sql
+    * dht11 sensor
+<img width="500" alt="11  node-red-node-mysql 설치" src="https://github.com/user-attachments/assets/c30961d3-46df-4374-b42b-1a9cea7592a3" />
+
+<img width="500" alt="12  node-red-contrib-dht-sensor 설치" src="https://github.com/user-attachments/assets/369d0dc5-3396-47ca-91d4-dd469635b5d2" />
+
+
 ### 5-3. 플로우 개요
+<img width="500" alt="12  (2) 노드 플로우" src="https://github.com/user-attachments/assets/9324a57d-0e72-4ca2-922b-1a2b52f4fe1b" />
+
 
 흐름은 이런 구조였다:
 
@@ -262,7 +297,23 @@ CREATE TABLE cam_capture (
 * function: SQL INSERT 쿼리와 values를 msg.topic / msg.payload 형태로 세팅
 * mysql: raspi_user / raspi_dht11 DB로 INSERT 실행
 
+
+1. inject 노드 설정 <br>
+<img width="500" alt="13  timestamp 셋팅" src="https://github.com/user-attachments/assets/04cf7f90-9535-46b1-9e0d-bf2921d76316" />
+
+1. DHT11 노드 설정 <br>
+<img width="500" alt="14  DHT11 센서 노드 셋팅" src="https://github.com/user-attachments/assets/421c6c32-a7cd-41c6-83bf-5f3f233bc8bf" />
+
+1. mysql 노드 설정(2) <br>
+<img width="500" alt="15  DB 노드 세팅" src="https://github.com/user-attachments/assets/48f39726-f8a9-45af-89fb-7fd0ecc8436b" />
+
+1. mysql 노드 설정(2) <br>
+<img width="500" alt="16  DB 노드" src="https://github.com/user-attachments/assets/cdd589d1-793f-47b6-bbfc-206777b33adc" />
+
 ### 5-4. Function 노드 코드(INSERT)
+
+<img width="500" alt="17  funtion 노드 설정" src="https://github.com/user-attachments/assets/52095c58-d983-40c8-84db-d7c9f1e0d0b7" />
+
 
 아래는 우리가 실제로 사용했던 형태(개념적으로 정리):
 
@@ -302,12 +353,20 @@ USE raspi_dht11;
 SELECT * FROM collect_data ORDER BY collect_time DESC;
 ```
 
-값이 계속 쌓이면 성공.
-실제로 아래처럼 나옴:
+아래 구조 처럼 값이 계속 쌓이면 성공.
 
 ```text
 | rpi-dht11 | 2025-10-26 21:50:34 | 26.0 | 78.8 | 51 |
 ```
+
+* 결과 사진
+<img width="500" alt="20  cmd 창에서 확인한 DB 셋 결과" src="https://github.com/user-attachments/assets/a1d49b77-6d7a-4a0c-8ce5-de5a5dc83a18" />
+
+
+* 반복 없이 한번만 실행하면 이렇게 나옴
+<img width="588" height="222" alt="18  inject 한번 실행 후 cmd 확인" src="https://github.com/user-attachments/assets/5ae5e127-165f-4519-af47-96a801fb8bda" />
+
+
 
 ### 5-6. 결과 (성공 기준)
 
@@ -315,9 +374,25 @@ SELECT * FROM collect_data ORDER BY collect_time DESC;
 * collect_data 테이블에 해당 행이 즉시 보인다.
 * 온도(℃)와 습도(%)가 실제 환경 변화에 따라 바뀌는 값으로 기록된다.
 
+### 추가
+
+* 최근 값부터 보이는 코드
+<img width="500" alt="21  최근 값부터 위에 보이는 코드" src="https://github.com/user-attachments/assets/28ce3f28-7d11-4cff-83e4-93f417cc9746" />
+
+* 테이블 비우는 코드
+<img width="500" alt="22  테이블 비우는 코드" src="https://github.com/user-attachments/assets/73b2c758-397a-404c-ae37-c8e215407090" />
+
+* 특정 칼럼만 보고 싶을 때 사용하는 코드
+
+<img width="500" alt="23  특정 컬럼만 보고 싶을 때" src="https://github.com/user-attachments/assets/355cb324-6a9b-4619-a1c3-9399a3bfc8ae" />
+
 ---
 
 ## 6) 과제 B — 실시간 대시보드 시각화
+
+* 플로우 사진
+<img width="500" alt="24  시각화 플로우" src="https://github.com/user-attachments/assets/ee6e98c6-99f3-4ca7-a69c-b9d5733782ad" />
+
 
 ### 6-1. 목표
 
@@ -371,6 +446,9 @@ SELECT * FROM collect_data ORDER BY collect_time DESC;
 ### 6-4. 대시보드 구성 결과
 
 Dashboard(/ui)에 실제로 이런 형태로 나타났다:
+
+<img width="500" alt="차트 대시보드 시각화" src="https://github.com/user-attachments/assets/a2d80c5e-8c69-4ee7-8be2-bf0686093402" />
+
 
 * 습도 게이지 (예: 51%)
 * 현재 온도 게이지 (예: 26°C)
