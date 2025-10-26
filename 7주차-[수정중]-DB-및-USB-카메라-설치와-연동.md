@@ -462,6 +462,7 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 ## 7) 과제 C — USB 카메라 실시간 미리보기
 
+
 ### 7-1. 목표
 
 * 라즈베리파이에 연결된 USB 카메라에서 프레임을 캡처한다.
@@ -471,24 +472,36 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 ### 7-2. 사용 노드
 
 * `inject` (한 번 누를 때마다 새 프레임 요청)
+<img width="500" alt="7  타임스탬프 노드" src="https://github.com/user-attachments/assets/2b34c83b-8eff-45f2-be9c-69eb7f6fb796" />
+
 * `usbcamera` (node-red-contrib-usbcamera)
+
+<img width="500" alt="8  usb 카메라 노드" src="https://github.com/user-attachments/assets/1cce329f-220a-42a4-a744-977aab530044" />
 
   * File Mode: **Buffer**
   * Resolution: 640x480
   * 출력: msg.payload = 이미지 버퍼(JPEG)
 * `base64` (이미지 버퍼 → base64 문자열)
+<img width="500" alt="9  base64 노드" src="https://github.com/user-attachments/assets/7cc3d225-5433-4701-b180-efb9078d11d1" />
+
 * `template` (일반 template; Mustache)
+<img width="500" alt="10  템플릿 펑션 노드" src="https://github.com/user-attachments/assets/9331c9fa-284e-41e5-b9fb-c9da4bc9839c" />
 
   * base64 문자열을 `<img src="data:image/jpeg;base64,...">` 형태의 HTML로 감싸는 역할
 * `ui_template` (Dashboard용 template)
 
   * 그 HTML을 실제 대시보드 화면에 렌더링
 * (참고용) `image preview` 노드
+<img width="500" alt="12 이미지 프리뷰 노드" src="https://github.com/user-attachments/assets/5faf11b0-1d4b-4f92-a6d7-e07f311213a7" />
+
 
   * 일부 버전에서는 버퍼/경로를 미리보여 주지만, 우리 환경에서는 버퍼 타입 차이로 미리보기가 안 떴음
   * 대신 Dashboard에서 정상 표시됨
 
 ### 7-3. 플로우 개요
+
+<img width="500" alt="플로우" src="https://github.com/user-attachments/assets/2d82f3a8-91fc-411d-81e7-9d1b3fd13131" />
+
 
 최종 플로우(카메라 쪽)는 이런 식으로 구성했다:
 
@@ -508,6 +521,8 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 ### 7-4. 템플릿 노드 설정
 
 **(1) 주황 template 노드 (일반 template, Mustache 템플릿)**
+<img width="500" alt="10  템플릿 펑션 노드" src="https://github.com/user-attachments/assets/8e917675-b41a-40e4-b908-7856a71ea2d5" />
+
 
 * Property: `msg.payload`
 * Format: `Mustache template`
@@ -528,6 +543,9 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 **(2) 파란 template 노드 (ui_template / dashboard 위젯)**
 
+<img width="500" alt="11  템플릿 대시보드 노드" src="https://github.com/user-attachments/assets/ba0c7985-9b37-403e-b603-4d417aec305c" />
+
+
 * Template type: `Widget in group`
 * Group: 대시보드에서 보이는 그룹(예: `[image] Group1 → now`)
 * Size: 예: 6 x 6
@@ -544,24 +562,15 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 ### 7-5. 결과 (성공 기준)
 
-* `/ui` 대시보드 페이지에서,
+* 영화 `드래곤 길들이기`의 드래곤 피규어 인형이 보인다
+<img width="800" alt="13  리시 사진" src="https://github.com/user-attachments/assets/6c87433c-da5d-4865-b7ee-87eacbeeb92c" />
 
-  * 온도/습도 게이지
-  * 온도 변화 라인 차트
-  * 현재 텍스트 값
-  * USB 카메라에서 캡처된 최신 이미지
-    가 한 화면에 같이 표시된다.
-
-* inject 노드(“timestamp” 버튼)를 누를 때마다 새 프레임이 찍혀서 갱신된다.
-
-이건 사실상 "환경 모니터링 + 시각 모니터링 통합 대시보드"다.
 
 ### 7-6. image preview 관련 메모
 
-* `image preview` 노드는 교수님 시演 화면에서는 실시간 썸네일처럼 보였지만,
-* 우리 환경에서는 `usbcamera`를 Buffer 모드로 쓰고 base64 변환까지 거치면서 타입이 바뀌었다.
+* `image preview` 노드는 교수님 영상 화면에서는 실시간 썸네일처럼 보였지만,
+* 내 환경에서는 `usbcamera`를 Buffer 모드로 쓰고 base64 변환까지 거치면서 타입이 바뀌었다.
 * 해당 버전의 preview 노드는 우리가 보내는 형태(Buffer or data URL)를 자동으로 표시하지 못해 빈 상태로 남았다.
-* 대신 Dashboard(ui_template)에서 정상적으로 이미지가 뜨므로, 시연/보고 때는 Dashboard 캡처를 사용해도 충분하다.
 
 ---
 
@@ -587,7 +596,7 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
    * base64 인코딩 후 HTML `<img>`로 감싼 뒤 ui_template으로 전달
    * Dashboard에 실시간 장면을 표시
 
-전체적으로 라즈베리파이는 단순 센서 보드가 아니라
+전체적으로 라즈베리파이는
 **(1) 데이터 수집, (2) 가공, (3) 저장, (4) 시각화**까지 모두 수행하는 미니 IoT 관제 시스템 역할을 하게 된다.
 
 ---
@@ -622,11 +631,9 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 ## 10) 후기 / 느낀 점 (7주차)
 
-* 센서값을 터미널에 찍어보는 수준을 넘어서, 실제 DB에 적재하고 그걸 즉시 UI까지 띄우는 흐름을 처음부터 끝까지 직접 구성했다.
+* 실제 DB에 적재하고 그걸 즉시 UI까지 띄우는 흐름을 처음부터 끝까지 직접 구성했다.
 * 특히 MariaDB 사용자 계정(`raspi_user`)을 따로 만들고 권한을 부여하는 과정에서 “운영 계정과 관리자 계정을 분리해야 한다”는 기본 보안 개념을 체감했다.
 * Node-RED Dashboard를 통해 게이지/차트/텍스트/이미지까지 한 화면에 모아서, 라즈베리파이를 작은 관제 서버처럼 쓸 수 있다는 걸 확인했다.
 * USB 카메라 이미지를 실시간으로 base64 인코딩 → `<img>` data URL → ui_template으로 렌더링하는 흐름을 직접 만들면서, “센서 데이터(수치)”와 “시각 정보(사진)”를 동시에 모니터링할 수 있는 수준까지 올라왔다.
 * 전체적으로 이 실습은 단순한 하드웨어 튜토리얼이 아니라, **IoT 데이터 수집-저장-시각화 파이프라인의 미니버전**을 손으로 구현해 본 경험이었다.
-  이후에는 특정 임계치(예: 온도 > 30°C)에서 자동으로 사진을 찍고 DB에 이벤트 로그를 남기는 경보 시스템까지 확장 가능하다.
-
-(7주차 종료 ✅)
+  이후에는 특정 임계치(예: 온도 > 30°C)에서 자동으로 사진을 찍고 DB에 이벤트 로그를 남기는 경보 시스템까지 확장 가능할 것 같다.
