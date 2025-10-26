@@ -72,6 +72,19 @@
 
   * VNC/RealVNC Viewer로 Pi에 원격 GUI 접속 후 Node-RED 편집
   * MariaDB는 라즈베리파이 터미널에서 CLI 접속
+<br>
+<br>
+
+* DHT11 연결
+<img src="https://github.com/user-attachments/assets/54e89408-ec55-442f-88e6-9b0ab64a0a1c" width="500">
+
+```
+VCC → 라즈베리파이 5V(핀2)
+DATA → 라즈베리파이 GPIO4(핀7)
+GND → 라즈베리파이 GND(핀6)
+```
+<img width="500" alt="GPIO" src="https://github.com/user-attachments/assets/603b2962-4cac-47e6-b219-b3c86fa4d40c" />
+
 
 ---
 
@@ -461,6 +474,8 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 ---
 
 ## 7) 과제 C — USB 카메라 실시간 미리보기
+<img src="https://github.com/user-attachments/assets/7ea507a2-3be3-4f10-bc36-7b885d158f3b" width="500">
+
 
 
 ### 7-1. 목표
