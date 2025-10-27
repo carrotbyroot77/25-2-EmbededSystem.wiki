@@ -111,7 +111,8 @@ sudo mariadb
 sudo mysql -u root -p
 ```
 <img width="500" alt="3  ﻿udo mysql –u root –p 입력해서 root 로 로그인_초기 비번 공란" src="https://github.com/user-attachments/assets/731300db-d559-4789-abb5-0ccec306e2ff" />
-
+<br>
+<br>
 
 
 DB와 계정을 준비:
@@ -128,6 +129,8 @@ GRANT ALL PRIVILEGES ON raspi_dht11.* TO 'raspi_user'@'%';
 FLUSH PRIVILEGES;
 ```
 <img width="500" alt="5  권한 주기 및 적용 " src="https://github.com/user-attachments/assets/092a8762-2553-4c00-95f5-88ec8ac95e35" />
+<br>
+<br>
 
 * 이제 일반 사용자로 로그인 가능:
 <img width="500" alt="6  raspi_user 정상 작동화면" src="https://github.com/user-attachments/assets/06044e74-81e1-4775-911f-f0e617b34d9e" />
