@@ -92,7 +92,7 @@ GND → 라즈베리파이 GND(핀6)
 
 ### 3-1. MariaDB 설치 및 초기 설정
 
-```bash
+```batch
 sudo apt-get update
 sudo apt-get install mariadb-server
 sudo service mysql start
@@ -104,7 +104,7 @@ sudo service mysql status
 
 MariaDB CLI 접속:
 
-```bash
+```batch
 sudo mariadb
 
 //또는
@@ -132,7 +132,7 @@ FLUSH PRIVILEGES;
 * 이제 일반 사용자로 로그인 가능:
 <img width="500" alt="6  raspi_user 정상 작동화면" src="https://github.com/user-attachments/assets/06044e74-81e1-4775-911f-f0e617b34d9e" />
 
-```bash
+```batch
 mysql -u raspi_user -p
 (비밀번호: 1q2w3e4r)
 ```
@@ -145,7 +145,7 @@ mysql -u raspi_user -p
 
 Node-RED가 이미 Pi OS에 포함된 이미지일 수도 있지만, 기본적으로는:
 
-```bash
+```batch
 node-red-start
 ```
 
@@ -166,7 +166,7 @@ Node-RED 편집기 오른쪽 상단 메뉴 → **팔레트 관리(Manage palette
 
 터미널에서 카메라 인식 확인:
 
-```bash
+```batch
 lsusb
 ls /dev/video*
 ```
@@ -177,7 +177,7 @@ ls /dev/video*
 
 사진 캡처용 CLI 도구:
 
-```bash
+```batch
 sudo apt-get install fswebcam
 mkdir -p /home/pi/capture
 fswebcam -d /dev/video0 -r 640x480 --no-banner /home/pi/capture/test.jpg
@@ -363,7 +363,7 @@ return msg;
 
 라즈베리파이 터미널에서:
 
-```bash
+```batch
 mysql -u raspi_user -p
 USE raspi_dht11;
 SELECT * FROM collect_data ORDER BY collect_time DESC;
