@@ -106,6 +106,9 @@ MariaDB CLI 접속:
 
 ```bash
 sudo mariadb
+
+//또는
+sudo mysql -u root -p
 ```
 <img width="500" alt="3  ﻿udo mysql –u root –p 입력해서 root 로 로그인_초기 비번 공란" src="https://github.com/user-attachments/assets/731300db-d559-4789-abb5-0ccec306e2ff" />
 
