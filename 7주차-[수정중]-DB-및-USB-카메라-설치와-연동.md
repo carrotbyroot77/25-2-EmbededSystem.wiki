@@ -541,7 +541,7 @@ Dashboard(/ui)에 실제로 이런 형태로 나타났다:
 
 ### 7-3. 플로우 개요
 
-<img width="500" alt="플로우" src="https://github.com/user-attachments/assets/2d82f3a8-91fc-411d-81e7-9d1b3fd13131" />
+<img width="500" alt="플로우" src="https://github.com/user-attachments/assets/c1b3e3fd-e5e1-4100-a2ca-88082cf7cf8f" />
 
 
 최종 플로우(카메라 쪽)는 이런 식으로 구성했다:
