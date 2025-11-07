@@ -31,7 +31,7 @@
 <br>
 
 ## 251013 | 7주차
-- (https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/7%EC%A3%BC%EC%B0%A8-%5B%EC%88%98%EC%A0%95%EC%A4%91%5D-DB-%EB%B0%8F-USB-%EC%B9%B4%EB%A9%94%EB%9D%BC-%EC%84%A4%EC%B9%98%EC%99%80-%EC%97%B0%EB%8F%99)
+- [7주차 DB 및 USB 카메라 설치와 연동](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/7%EC%A3%BC%EC%B0%A8-%5B%EC%88%98%EC%A0%95%EC%A4%91%5D-DB-%EB%B0%8F-USB-%EC%B9%B4%EB%A9%94%EB%9D%BC-%EC%84%A4%EC%B9%98%EC%99%80-%EC%97%B0%EB%8F%99)
 - [개별 프로젝트 계획서 (2종)](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%EA%B0%9C%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2%EC%A2%85))
     - 자세교정 (Smart Study Posture Coach)
     - 분리수거 (AI Recycling Assistant)
