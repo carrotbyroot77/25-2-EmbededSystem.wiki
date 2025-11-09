@@ -1,4 +1,4 @@
-# [프로젝트 A] Smart Study Posture Coach
+# [프로젝트 A] 자세·집중 코치(Smart Study Posture Coach)
 
 ### **카메라에 기반한 AI 자세·집중 코칭 시스템**
 
