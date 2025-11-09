@@ -1,4 +1,4 @@
-# [프로젝트 B] 분리수거 시스템 (AI Recycling Assistant)
+# [프로젝트 B] 게임형 스마트 분리수거(AI Recycling Assistant)
 
 ### 센서 + 게임형 분리수거 + ChatGPT 사회자 시스템
 
