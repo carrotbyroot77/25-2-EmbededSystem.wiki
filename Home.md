@@ -44,3 +44,14 @@
 - [프로젝트 B. 게임형 스마트 분리수거 (AI Recycling Assistant)](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-B.-%EA%B2%8C%EC%9E%84%ED%98%95-%EC%8A%A4%EB%A7%88%ED%8A%B8-%EB%B6%84%EB%A6%AC%EC%88%98%EA%B1%B0-(AI-Recycling-Assistant))
 <br>
 <br>
+
+## 251103 | 10주차
+- [10주차: 프로젝트A 1주차 진행 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/10%EC%A3%BC%EC%B0%A8-:-%EC%8B%A4%EC%8A%B5-(%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8A)-%EC%A7%84%ED%96%89-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+<br>
+<br>
+
+## 251110 | 11주차
+<br>
+## 251123 | 12주차
+<br>
+<br>
