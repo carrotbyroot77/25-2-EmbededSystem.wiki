@@ -45,7 +45,7 @@
 <br>
 
 
-## 251027 | 9주차 : 프로젝트 계획안 완성
+## 251027 | 9주차 : 개별 프로젝트 A, B 계획안 완성
 - [프로젝트 A. 자세·집중 코치(Smart Study Posture Coach)](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-A.-%EC%9E%90%EC%84%B8%C2%B7%EC%A7%91%EC%A4%91-%EC%BD%94%EC%B9%98(Smart-Study-Posture-Coach))
 
 - [프로젝트 B. 게임형 스마트 분리수거 (AI Recycling Assistant)](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-B.-%EA%B2%8C%EC%9E%84%ED%98%95-%EC%8A%A4%EB%A7%88%ED%8A%B8-%EB%B6%84%EB%A6%AC%EC%88%98%EA%B1%B0-(AI-Recycling-Assistant))
