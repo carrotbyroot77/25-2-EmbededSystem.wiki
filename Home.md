@@ -53,19 +53,19 @@
 <br>
 
 
-## 251103 | 10주차
+## 251103 | 10주차 ☑️ 프로젝트 A   🟦 프로젝트 B
 - [10주차: 프로젝트A 개별 1주차 진행 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/10%EC%A3%BC%EC%B0%A8-:-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8A-%EA%B0%9C%EB%B3%84-1%EC%A3%BC%EC%B0%A8-%EC%A7%84%ED%96%89-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 <br>
 <br>
 
 
-## 251110 | 11주차
+## 251110 | 11주차 ☑️ 프로젝트 A   🟦 프로젝트 B
 - [11주차 : 프로젝트A 개별 2주차 진행 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/11%EC%A3%BC%EC%B0%A8-:-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8A-%EA%B0%9C%EB%B3%84-2%EC%A3%BC%EC%B0%A8-%EC%A7%84%ED%96%89-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 <br>
 <br>
 
 
-## 251123 | 12주차
+## 251123 | 12주차 🟦 프로젝트 A   ☑️ 프로젝트 B
 - [12주차 : 프로젝트B 개별 3주차 진행 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/12%EC%A3%BC%EC%B0%A8-:-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8B-%EA%B0%9C%EB%B3%84-3%EC%A3%BC%EC%B0%A8-%EC%A7%84%ED%96%89-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 <br>
 <br>
