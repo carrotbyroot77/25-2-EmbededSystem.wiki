@@ -378,6 +378,8 @@ https://github.com/user-attachments/assets/0c7b556a-b2a1-4138-b6d1-36f9aaa43762
 <br>
 
 3. 모바일에서 확인한 영상 (http://192.168.0.14:1880/ui)
+
+
 https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
 
 
