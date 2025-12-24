@@ -241,6 +241,28 @@ https://github.com/user-attachments/assets/5bc66403-9e06-4774-a18c-a5ff7a9c1428
 
 ② 모바일에서 오답(NG) 확인한 사진<br>
 <img src="https://github.com/user-attachments/assets/500c9a73-fe62-4247-903d-20ccdee27ec8" width="700" /><br>
+
+### 5.4.3 Toast 팝업이란
+## 토스트(팝업) 알림에 사용된 핵심 노드
+
+* **`ui_toast`** : `msg.payload`를 토스트(또는 OK/Cancel 다이얼로그)로 띄우는 노드. `msg.topic`이 있으면 제목으로 사용 가능.<br>
+  *(참고: node-red-dashboard는 2024-06-27 이후 deprecated 안내가 있음)*
+
+
+---
+
+## 보통 토스트를 만들 때 함께 묶이는 구성 노드
+
+| 역할        | 자주 쓰는 노드                               | 하는 일                                                     |
+| --------- | -------------------------------------- | -------------------------------------------------------- |
+| 이벤트 입력    | `mqtt in` / `inject`                   | (센서/버튼/카메라 등) 이벤트를 흐름으로 넣음                               |
+| 조건 분기     | `switch`                               | 예: `eventTriggered==true`일 때만 토스트 발생                     |
+| 메시지 조립    | `function` / `change`                  | 토스트에 띄울 문구를 `msg.payload`로 만들고, 필요하면 `msg.topic`(제목)도 설정 |
+| 중복 방지/쿨다운 | `trigger` / `delay` / `rbe`            | 같은 알림이 연속으로 뜨는 것 방지(디바운스/쿨다운)                            |
+| 출력(팝업)    | `ui_toast`(v1) / `ui-notification`(v2) | 최종적으로 화면에 토스트 팝업 표시 ([Unpkg][1])                         |
+
+* **Toast Notification Flow**: <br>
+MQTT로 수신된 이벤트를 Switch/Function으로 가공하여 `msg.payload`에 알림 문구를 만들고,<br> Dashboard의 `ui_toast`(v1) 또는 `ui-notification`(v2) 노드로 토스트 팝업을 표시한다.<br>
 ---
 
 ## 6. 데이터베이스 설계 및 저장(SQLite)
@@ -301,7 +323,7 @@ erDiagram
 <br>
 <br>
 
-* 모바일에서 보이는 화면(영상)<br>
+* 모바일에서 보이는 화면(영상)
 
 
 https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
@@ -396,7 +418,7 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
     * 터미널2: `mosquitto_pub -t "test/topic" -m "hello"`
 * **재발 방지**
 
-  * “설치 → 서비스 enable → pub/sub 테스트 → Node-RED 연결” 순서로 체크리스트화
+  * [ 설치 → 서비스 enable → pub/sub 테스트 → Node-RED 연결 ] 순서로 체크리스트화
 
 ### 0-1) MQTT는 설치됐는데 Node-RED/Python이 접속을 못 함 (Connection Refused)
 
