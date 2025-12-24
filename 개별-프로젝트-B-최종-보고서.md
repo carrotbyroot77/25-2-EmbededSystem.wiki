@@ -327,7 +327,38 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
 > 예: 밝은 조명, 배경 단색, 카메라 거리 30cm 등<br>
 > 가장 잘 나오는 경우 : 배경 어두운 단색, 카메라와 거리 10~20cm, 피사체가 선명히 보일정도의 조명<br>
 
-### 8.2 요약
+### 8.2 결과 영상 및 사진
+1. 미션이 Metal(금속)이고, 금속 투입 시 'ok'<br>
+① 영상<br>
+
+https://github.com/user-attachments/assets/65aedcbc-a45b-439b-97fc-3b2de28f83ff
+
+
+② 사진<br>
+<img src="https://github.com/user-attachments/assets/887c2b94-313c-4c3b-87cc-309ae7a46df9" width="700" /><br>
+<br>
+<br>
+
+### 2. 미션이 Metal(금속)이고, 플라스틱 투입 시 'NG'
+
+① 영상<br>
+
+https://github.com/user-attachments/assets/0c7b556a-b2a1-4138-b6d1-36f9aaa43762
+
+
+
+
+② 사진<br>
+<img src="https://github.com/user-attachments/assets/3ce1e089-b104-49eb-8562-9aacbcbe1eb7" width="700" /><br>
+
+<br>
+<br>
+
+3. 모바일에서 확인한 영상 (http://192.168.0.14:1880/ui)
+https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
+
+
+### 8.3 요약
 
 * 센서-통신-대시보드-DB까지 **엔드투엔드 파이프라인이 완결**됨
 * **게임 이벤**로 재구성하여 분리수거 참여 경험을 강화함
@@ -475,14 +506,27 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
 
 
 ---
+## 11. 주차별 진행 현황(Progress by Week)
+| 주차  | 핵심 주제                     | 진행 내용(요약)                                                                                                                                            |
+| --- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1주차 | 로드셀(HX711) 기초 세팅 & 계측 검증  | Raspberry Pi에서 HX711 배선 및 라이브러리 설치/동작 확인<br>무게값(raw) 읽기, 영점(Zero offset) 및 캘리브레이션 개념 정리<br> 쓰레기 투입 감지(임계값 아이디어 정의                                  |
+| 2주차 | MQTT 기반 통신 구조 구성          | Mosquitto 브로커 설치 및 MQTT publish/subscribe 테스트<br>Python 센서 스크립트에서 무게값을 MQTT 토픽으로 전송하는 구조 확립<br>Node-RED에서 MQTT In 노드로 수신 후 Debug로 데이터 확인             |
+| 3주차 | 버튼 팀 선택 + 점수 규칙(게임 로직) 설계 | RED/BLUE 버튼 입력을 MQTT로 송신하여 “현재 팀 상태(currentTeam)” 반영<br>임계값(threshold) 기반 이벤트 트리거(eventTriggered) 설계<br>무게 기반 점수(score) 계산 규칙 정리 및 Node-RED Flow로 통합 |
+| 4주차 | SQLite DB 저장(로그) 기능 추가    | Node-RED에서 이벤트 발생 시 SQLite에 기록하는 흐름 구성<br>`trash_events`(또는 유사 테이블) 중심으로 기록 항목(팀/무게/점수/시간 등) 정의<br>DB 저장 결과를 Dashboard에 간단히 표시(누적 점수/최근 기록 등)        |
+| 5주차 | 카메라 분류 연동 구상 및 테스트        | USB 카메라 입력 처리 및 “분류 결과(class/confidence)”를 MQTT로 전달하는 구조 시도<br>Node-RED에서 이미지 분류 결과를 게임 로직/DB 저장과 연결하는 방향 정리                                         |
+| 6주차 | 통합 안정화 & 최종 동작 검증         | Python 가상환경(venv) 정리, 실행 방식 표준화<br>센서→MQTT→Node-RED→DB/UI 전체 파이프라인 테스트 반복<br>임계값/영점/스코어 등 파라미터 조정으로 오작동 줄이고 데모 품질 개선                                 |
 
-## 10. 결론(Conclusion)
 
-### 10.1 성과
+
+---
+
+## 11. 결론(Conclusion)
+
+### 11.1 성과
 
 본 프로젝트는 라즈베리파이 기반 분리수거 장치에 대해 <strong>센서 입력(로드셀/버튼/카메라)</strong>을 **MQTT로 통합**하고, Node-RED에서 <strong>게임 룰(미션-정답-점수)</strong>을 처리하며, SQLite로 **이벤트를 기록**하고 Dashboard로 **실시간 시각화**하는 시스템을 구현하였다. 이를 통해 분리수거 과정을 단순 처리에서 **참여형 게임 경험**으로 전환하는 가능성을 확인하였다.
 
-### 10.2 한계 및 개선 방향
+### 11.2 한계 및 개선 방향
 
 * (한계) 조명/각도/배경에 따른 분류 성능 변화
 * (개선) 데이터 수집 및 모델 고도화(전이학습), 분류 라벨 확대
