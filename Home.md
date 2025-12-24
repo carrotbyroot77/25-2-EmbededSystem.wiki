@@ -86,7 +86,7 @@
 <br>
 <br>
 
-## 251225 | 15주차 ☑️ A   ☑️ B | 최종 보고서 완성
+## 251225 | 15주차 연장 제출 기간 ☑️ A   ☑️ B | 최종 보고서 완성
 - [개별 프로젝트 A 최종 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%EA%B0%9C%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-A-%EC%B5%9C%EC%A2%85-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 - [개별 프로젝트 B 최종 보고서](https://github.com/carrotbyroot77/25-2-EmbededSystem/wiki/%EA%B0%9C%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-B-%EC%B5%9C%EC%A2%85-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 <br>
