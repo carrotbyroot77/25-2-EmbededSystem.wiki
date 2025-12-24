@@ -58,9 +58,10 @@
 * 처리: Python 센서/분류 처리 → MQTT 전달 → Node-RED에서 룰/상태/저장/표시
 * 출력: Dashboard(실시간 점수/상태), SQLite(이벤트 기록)
 
-#### 시스템 전체 구성도(아키텍처)
+### 3.2 시스템 전체 구성도
 
-* [논리 흐름도] mermaid로 제작
+1. [MQTT Message/Data Flow <strong>(흐름도)</strong>] mermaid로 제작<br>
+`센서 데이터가 어떤 토픽으로 publish되고, Node-RED가 이를 subscribe하여 DB 저장 및 Dashboard 갱신으로 이어지는 흐름을 요약한다`<br>
 
 ```mermaid
 flowchart LR
@@ -78,11 +79,30 @@ flowchart LR
 ```
 <br>
 
-* [시스템 아키텍처 구성도] Eraser로 제작
+2. [System Architecture <strong>(구성도)</strong>] Eraser로 제작<br>
+`프로젝트B의 전체 컴포넌트와 역할(Edge/MQTT/Node-RED/DB/UI)을 한눈에 보여준다.`<br>
 <img width="1200" alt="diagram-export-2025 -12 -24 -오후-8_22_41" src="https://github.com/user-attachments/assets/466428d1-03f5-4bf7-bc18-fb1dad2fbb63" />
 
+<br>
 
-* Node-RED 플로우 전체 캡처 1장
+
+3. Node-RED 플로우<br>
+① 로드셀 무게를 Current Weight/Point로 변환해 대시보드에 표시하고, 버튼 MQTT로 현재 팀(RED/BLUE) 전환을 처리하는 입력·표시 플로우<br>
+<img width="700" alt="플로우 1" src="https://github.com/user-attachments/assets/a5cb505c-7796-4c40-8a47-793c27d95cee" />
+
+<br>
+<br>
+<br>
+
+② 로드셀 MQTT 데이터를 받아 팀 점수 계산/이벤트 기록(Recent Events) 갱신하고, SQLite(DB) 저장까지 처리하는 메인 게임 로직 플로우<br>
+<img width="700" alt="플로우2" src="https://github.com/user-attachments/assets/651665ad-088c-4205-968c-c5d3f42c0dcd" />
+
+<br>
+<br>
+
+
+③ 카메라 MQTT 분류 결과를 받아 최신 분류값(Latest Class) 저장·표시하고, 미션/상태 텍스트 초기화·UI 제어를 담당하는 카메라/미션 플로우<br>
+<img width="700" alt="플로우3" src="https://github.com/user-attachments/assets/6da34b25-6882-417e-a918-facd790deae9" />
 
 ---
 
@@ -97,9 +117,16 @@ flowchart LR
 | RED/BLUE 버튼      | 팀 선택 입력       |
 | USB 카메라          | 이미지 입력 및 분류   |
 
-#### [그림 2 삽입] 하드웨어 배선/실물 사진
+#### 하드웨어 배선/실물 사진
+(1) Loadcell + HX711 장치 사진 <br> 
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/1f28950f-ad6d-4d93-a2a8-40ebc59e9afd" />
 
-* 추천 캡처: (1) HX711-로드셀 결선 사진 (2) 버튼 배선 사진 (3) 전체 장치 사진(한 장으로 합쳐도 좋음)
+<br> 
+
+(2) Raspberry Pi 4B, RED/BLUE 버튼, USB 카메라, Loadcell + HX711<br>
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/de0cb2e4-5983-4607-993f-2068c65b83c4" />
+
+
 
 ### 4.2 소프트웨어 구성
 
