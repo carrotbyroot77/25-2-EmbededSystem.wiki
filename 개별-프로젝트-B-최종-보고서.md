@@ -60,7 +60,7 @@
 
 #### 시스템 전체 구성도(아키텍처)
 
-* mermaid 다이어그램
+* [다이어그램 플로우] mermaid로 제작
 
 ```mermaid
 flowchart LR
@@ -77,6 +77,10 @@ flowchart LR
   NR --> UI["Dashboard"]
 ```
 <br>
+
+* [그림] Eraser로 제작
+<img width="1200" alt="diagram-export-2025 -12 -24 -오후-8_22_41" src="https://github.com/user-attachments/assets/466428d1-03f5-4bf7-bc18-fb1dad2fbb63" />
+
 
 * Node-RED 플로우 전체 캡처 1장
 
