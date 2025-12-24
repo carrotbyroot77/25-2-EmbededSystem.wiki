@@ -15,12 +15,12 @@
 본 프로젝트는 **라즈베리파이 기반 분리수거 장치**를 제작했다.
 
 
-1. 로드셀(HX711)로 투입 이벤트를 감지하고
-2. 버튼으로 팀(RED/BLUE)을 선택하며
-3. 카메라 + TFLite로 분류 결과를 추론한 뒤,<br>
-4. 미션과의 일치 여부에 따라 점수 룰을 적용하고<br>
-5. SQLite에 이벤트 기록을 저장, <br>
-6. Node-RED Dashboard로 실시간 시각화하는 게임형 시스템을 구현하였다. <br>
+1. <strong>로드셀(HX711)</strong>로 투입 이벤트를 감지하고
+2. <strong>버튼</strong>으로 팀(RED/BLUE)을 선택하며<br>
+3. <strong>카메라 + TFLite</strong>로 분류 결과를 추론한 뒤,<br>
+4. 미션과의 일치 여부에 따라 <strong>점수 룰</strong>을 적용하고<br>
+5. <strong>SQLite</strong>를 DB로 이벤트 기록을 저장, <br>
+6. <strong>Node-RED Dashboard</strong>로 실시간 시각화하는 게임형 시스템을 구현하였다. <br>
 
 
 이를 통해 분리수거 행위를 **게임식 참여형 상호작용**으로 재구성하였다.
@@ -58,24 +58,27 @@
 * 처리: Python 센서/분류 처리 → MQTT 전달 → Node-RED에서 룰/상태/저장/표시
 * 출력: Dashboard(실시간 점수/상태), SQLite(이벤트 기록)
 
-#### [그림 1 삽입] 시스템 전체 구성도(아키텍처)
+#### 시스템 전체 구성도(아키텍처)
 
-* 추천 캡처/그림: 아래 mermaid 다이어그램 + (추가로) Node-RED 플로우 전체 캡처 1장
+* mermaid 다이어그램
 
 ```mermaid
 flowchart LR
-  LC[Loadcell(HX711)] --> PY1[Python: loadcell_mqtt.py]
-  BTN[Buttons RED/BLUE] --> PY2[Python: buttons_mqtt.py]
-  CAM[USB Camera] --> PY3[Python: camera + TFLite]
+  LC["Loadcell (HX711)"] --> PY1["Python: loadcell_mqtt.py"]
+  BTN["Buttons RED/BLUE"] --> PY2["Python: buttons_mqtt.py"]
+  CAM["USB Camera"] --> PY3["Python: camera + TFLite"]
 
-  PY1 -->|MQTT: projectB/loadcell| MQ[(Mosquitto)]
-  PY2 -->|MQTT: projectB/buttons| MQ
-  PY3 -->|MQTT: projectB/camera| MQ
+  PY1 -->|"MQTT: projectB/loadcell"| MQ[(Mosquitto)]
+  PY2 -->|"MQTT: projectB/buttons"| MQ
+  PY3 -->|"MQTT: projectB/camera"| MQ
 
-  MQ --> NR[Node-RED: Game Logic]
+  MQ --> NR["Node-RED: Game Logic"]
   NR --> DB[(SQLite)]
-  NR --> UI[Dashboard]
+  NR --> UI["Dashboard"]
 ```
+<br>
+
+* Node-RED 플로우 전체 캡처 1장
 
 ---
 
