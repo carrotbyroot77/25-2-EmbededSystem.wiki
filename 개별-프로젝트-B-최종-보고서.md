@@ -214,7 +214,7 @@ flowchart LR
 * 게임 시작(또는 새로고침) 시 <strong>mission(예: paper/plastic/metal)</strong>을 설정<br>
 * 투입 이벤트 발생 시 AI 분류 라벨과 mission을 비교하여 정답 여부 결정<br>
 
-* 미션은 웹 새로고침하면 Paper, Plastic, Metal 중에 하나로 랜덤하게 바뀝니다<br>
+* 미션은 웹 새로고침하면 Paper, Plastic, Metal 중에 하나로 랜덤하게 바뀐다.<br>
 
 https://github.com/user-attachments/assets/5bc66403-9e06-4774-a18c-a5ff7a9c1428
 
