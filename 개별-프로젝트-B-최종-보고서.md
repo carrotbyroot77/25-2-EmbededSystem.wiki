@@ -211,8 +211,12 @@ flowchart LR
 
 ### 5.4.1 미션 기반 판정
 
-* 게임 시작(또는 새로고침) 시 <strong>mission(예: paper/plastic/metal)</strong>을 설정
-* 투입 이벤트 발생 시 AI 분류 라벨과 mission을 비교하여 정답 여부 결정
+* 게임 시작(또는 새로고침) 시 <strong>mission(예: paper/plastic/metal)</strong>을 설정<br>
+* 투입 이벤트 발생 시 AI 분류 라벨과 mission을 비교하여 정답 여부 결정<br>
+
+* 미션은 웹 새로고침하면 Paper, Plastic, Metal 중에 하나로 랜덤하게 바뀝니다<br>
+
+https://github.com/user-attachments/assets/5bc66403-9e06-4774-a18c-a5ff7a9c1428
 
 ### 5.4.2 점수 반영(예시)
 
@@ -223,20 +227,30 @@ flowchart LR
 
 > |무게값| / 10 == Point 점수
 
-#### [그림 6 삽입] 정답/오답 팝업(Toast) 또는 이벤트 결과가 표시되는 화면
+#### 정답/오답 팝업(Toast) 또는 이벤트 결과가 표시되는 화면
 
-* 추천 캡처: 정답(OK) 1장 + 오답(NG) 1장
+* 정답(OK) 시연 사진 + 오답(NG) 시연 사진<br>
 
+①-1 Node-red 웹에서 확인한 <strong>정답(OK)/<strong>사진<br>
+<img src="https://github.com/user-attachments/assets/4d088b2e-cb05-4b7d-8e11-99ad3f2511ac" width="700" /><br>
+
+
+①-2 Node-red 웹에서 확인한 <strong>정답(OK)/<strong>사진<br>
+<img src="https://github.com/user-attachments/assets/173fb5fb-064f-49f5-9d99-96f8057a7d67" width="700" /><br>
+
+
+② 모바일에서 오답(NG) 확인한 사진<br>
+<img src="https://github.com/user-attachments/assets/500c9a73-fe62-4247-903d-20ccdee27ec8" width="700" /><br>
 ---
 
 ## 6. 데이터베이스 설계 및 저장(SQLite)
 
 ### 6.1 저장 목적
 
-* “이벤트가 실제로 발생했고, 어떤 근거로 점수가 계산되었는지”를 남겨 **증빙성과 확장성** 확보
-* 향후 통계(팀별 점수 추이, 오분류 비율 등)로 확장 가능
+* `이벤트가 실제로 발생했고, 어떤 근거로 점수가 계산되었는지`를 남겨 **증빙성과 확장성** 확보
+* 향후 통계(팀별 점수 추이, 오분류 비율 등)로 변환도 용이도록 설계
 
-### 6.2 테이블 설계(예시)
+### 6.2 테이블 설계
 
 ```mermaid
 erDiagram
@@ -252,9 +266,12 @@ erDiagram
   }
 ```
 
-#### [그림 7 삽입] SQLite 테이블 조회 결과 화면
+#### SQLite 테이블 조회 결과 화면
 
-* 추천 캡처: `SELECT * FROM trash_events ORDER BY ts DESC LIMIT 10;` 결과가 보이게
+* DB 저장 테스트용 파일인 'trash_events'로 이벤트/로그 테이블에 무게 측정 값을 저장해서<br>
+* 최근 10개 값이 결과가 보이게 함
+>  `SELECT * FROM trash_events ORDER BY ts DESC LIMIT 10;` 
+<img width="700" alt="trash" src="https://github.com/user-attachments/assets/07f59d29-1a23-4f76-bf07-d3eb7cac55ad" />
 
 ---
 
@@ -277,9 +294,18 @@ erDiagram
 | Latest Class   | 최신 분류 라벨 및 confidence |
 | Recent Events  | 최근 투입 이벤트 로그          |
 
-#### [그림 8 삽입] Dashboard 전체 화면(한 장)
+#### Dashboard 전체 화면(웹/모바일)
 
-* 추천 캡처: 발표용으로 가장 중요한 대표 스크린샷 1장
+* 웹에서 보이는 화면<br>
+<img width="700" alt="trash" src="https://github.com/user-attachments/assets/a36a362b-0c89-4ac6-abf5-05476156274e" />
+<br>
+<br>
+
+* 모바일에서 보이는 화면(영상)<br>
+
+
+https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
+
 
 ---
 
@@ -295,15 +321,16 @@ erDiagram
 | AI 분류 표시          | 라벨/확률이 실시간 업데이트        | 성공(또는 조건부 성공) |
 | DB 저장             | 이벤트 발생 시 1행 저장         | 성공            |
 | 점수 룰              | 정답/오답에 따라 점수 반영        | 성공            |
+<br>
 
-> AI 분류 정확도는 모델/조명/각도에 따라 달라질 수 있으니
-> “실험 조건”을 간단히 덧붙이면 보고서 완성도가 확 올라가.
-> (예: 밝은 조명, 배경 단색, 카메라 거리 30cm 등)
+> AI 분류 정확도가 모델/조명/각도에 따라 약간의 오차가 있었다.<br>
+> 예: 밝은 조명, 배경 단색, 카메라 거리 30cm 등<br>
+> 가장 잘 나오는 경우 : 배경 어두운 단색, 카메라와 거리 10~20cm, 피사체가 선명히 보일정도의 조명<br>
 
-### 8.2 관찰 결과(요약)
+### 8.2 요약
 
 * 센서-통신-대시보드-DB까지 **엔드투엔드 파이프라인이 완결**됨
-* 단순 측정이 아닌 “게임 이벤트”로 재구성하여 참여 경험을 강화함
+* **게임 이벤**로 재구성하여 분리수거 참여 경험을 강화함
 
 ---
 
@@ -316,7 +343,7 @@ erDiagram
 | DB 저장 실패   | 경로/권한/노드 설정 문제  | DB 절대경로 고정, 노드 설정 점검          |
 | 카메라 인식 실패  | 디바이스 점유/경로 불일치  | `/dev/video0` 확인 및 점유 프로세스 점검 |
 
-#### [그림 9 삽입] 오류 로그/해결 전후 화면(선택)
+#### 오류 로그/해결 전후 화면
 
 * “보고서 점수” 목적이면 1장만 넣어도 충분히 설득력 있어
 
@@ -324,9 +351,9 @@ erDiagram
 
 ## 10. 결론(Conclusion)
 
-### 10.1 성과 요약
+### 10.1 성과
 
-본 프로젝트는 라즈베리파이 기반 분리수거 장치에 대해 **센서 입력(로드셀/버튼/카메라)**을 **MQTT로 통합**하고, Node-RED에서 **게임 룰(미션-정답-점수)**을 처리하며, SQLite로 **이벤트를 기록**하고 Dashboard로 **실시간 시각화**하는 시스템을 구현하였다. 이를 통해 분리수거 과정을 단순 처리에서 **참여형 게임 경험**으로 전환하는 가능성을 확인하였다.
+본 프로젝트는 라즈베리파이 기반 분리수거 장치에 대해 <strong>센서 입력(로드셀/버튼/카메라)</strong>을 **MQTT로 통합**하고, Node-RED에서 <strong>게임 룰(미션-정답-점수)</strong>을 처리하며, SQLite로 **이벤트를 기록**하고 Dashboard로 **실시간 시각화**하는 시스템을 구현하였다. 이를 통해 분리수거 과정을 단순 처리에서 **참여형 게임 경험**으로 전환하는 가능성을 확인하였다.
 
 ### 10.2 한계 및 개선 방향
 
@@ -348,7 +375,7 @@ erDiagram
 
 ### B. 핵심
 
-1. 로드셀로 “투입 이벤트”를 감지해 게임의 시작점을 자동화했다.
+1. 로드셀로 <strong>투입 이벤xm</strong>를 감지해 게임의 시작점을 자동화했다.
 2. 버튼으로 팀을 선택하고, AI 분류 결과로 정답/오답 판정 및 점수화를 구현했다.
 3. 모든 이벤트를 DB에 저장하고 대시보드로 실시간 시각화해 확장 가능한 구조로 완성했다.
 
