@@ -147,16 +147,19 @@ flowchart LR
 
 ### 5.1.1 설계 의도
 
-무게는 계속 변동할 수 있으므로, 단순 “현재 무게 값”만으로는 게임 이벤트를 정의하기 어렵다. 따라서 본 프로젝트에서는 **threshold 기반 이벤트 트리거**를 도입하여, 특정 무게 이상으로 올라가는 “순간”을 **1회 투입 이벤트**로 정의했다.
+무게는 계속 변동할 수 있으므로, `현재 무게 값` 만으로는 게임 이벤트를 정의하기 어렵다. 따라서 본 프로젝트에서는 **threshold 기반 이벤트 트리거**를 도입하여, 특정 무게 이상으로 올라가는 `순간`을 **1회 투입 이벤트**로 정의했다.
 
 ### 5.1.2 동작 논리
 
 * `prevWeight < threshold` AND `currentWeight >= threshold` → **eventTriggered = true**
-* 동일 물체가 올려진 상태에서 반복 트리거가 발생하지 않도록 “상승 순간 1회”로 제한
+* 동일 물체가 올려진 상태에서 반복 트리거가 발생하지 않도록 **상승 순간 1회**로 제한
 
-#### [그림 3 삽입] Debug 로그/대시보드에서 eventTriggered 확인 화면
+#### Debug 로그/대시보드에서 eventTriggered 확인 화면
 
-* 추천 캡처: Node-RED debug 창 또는 MQTT 메시지( JSON )가 찍히는 화면
+* Node-RED debug 창, MQTT 메시지( JSON )가 찍히는 화면<br>
+
+<img width="700" alt="19 플로우 + 디버그 화면" src="https://github.com/user-attachments/assets/40856564-5fa3-4cdc-87ad-62d68df5c846" />
+
 
 ---
 
@@ -164,16 +167,23 @@ flowchart LR
 
 ### 5.2.1 설계 의도
 
-사용자가 분리수거 행위에 참여하도록 하기 위해, “개인 점수” 대신 **팀 기반 경쟁 구조**를 적용했다. 버튼 입력을 통해 현재 팀을 선택하고, 해당 팀의 점수에 반영되도록 구현했다.
+사용자가 분리수거 행위에 참여하도록 하기 위해,**개인 점수** 대신 **팀 기반 경쟁 구조**를 적용했다. 버튼 입력을 통해 현재 팀을 선택하고, 해당 팀의 점수에 반영되도록 구현했다.
 
 ### 5.2.2 구현 개요
 
 * Python에서 버튼 입력 감지 → MQTT 발행
 * Node-RED에서 수신 → `currentTeam` 상태 갱신 → Dashboard 표시
 
-#### [그림 4 삽입] Current Team이 바뀌는 Dashboard 화면
+#### Current Team이 바뀌는 Dashboard 화면
 
-* 추천 캡처: 버튼 누르기 전/후 1장씩 또는 GIF(가능하면)
+* 팀별 버튼 누르기
+1. BLUE/None/RED <br>
+<img width="300" alt="22  팀 등장" src="https://github.com/user-attachments/assets/5dcea763-d067-454e-bef6-0b3cdbf8b8aa" />
+
+<img width="300" alt="23  팀 노운" src="https://github.com/user-attachments/assets/7c11ef47-e80a-4725-91b1-51505ae63697" />
+
+<img width="300" alt="팀 레드" src="https://github.com/user-attachments/assets/21354ce9-9c9c-4365-8714-0980e97864ef" />
+
 
 ---
 
@@ -189,7 +199,7 @@ flowchart LR
 * TFLite 모델로 추론 → `label`, `confidence` 생성
 * MQTT로 분류 결과 발행 → Node-RED에서 판정/점수 반영
 
-#### [그림 5 삽입] 분류 결과가 Dashboard에 표시되는 화면
+#### 분류 결과가 Dashboard에 표시되는 화면
 
 * 추천 캡처: “Latest Class: metal (0.xx)” 같은 형태가 보이게
 
