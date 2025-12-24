@@ -466,7 +466,7 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
   * 필요 시 retained 옵션 사용 여부 점검(테스트 때는 retained 끄는 편이 안전)
 * **재발 방지**
 
-  * “토픽 설계 규칙”을 보고서에 고정하고, Node-RED Flow에서 토픽별 처리 경로를 분리
+  * 토픽 설계 규칙을 보고서에 고정하고, Node-RED Flow에서 토픽별 처리 경로를 분리
 ### 1) `ModuleNotFoundError: No module named 'hx711'`
 
 * **원인:** 시스템 파이썬과 venv 파이썬 환경이 달라 라이브러리가 다른 곳에 설치됨
