@@ -538,8 +538,8 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
 | 2주차 | MQTT 기반 통신 구조 구성          | Mosquitto 브로커 설치 및 MQTT publish/subscribe 테스트<br>Python 센서 스크립트에서 무게값을 MQTT 토픽으로 전송하는 구조 확립<br>Node-RED에서 MQTT In 노드로 수신 후 Debug로 데이터 확인             |
 | 3주차 | 버튼 팀 선택 + 점수 규칙(게임 로직) 설계 | RED/BLUE 버튼 입력을 MQTT로 송신하여 “현재 팀 상태(currentTeam)” 반영<br>임계값(threshold) 기반 이벤트 트리거(eventTriggered) 설계<br>무게 기반 점수(score) 계산 규칙 정리 및 Node-RED Flow로 통합 |
 | 4주차 | SQLite DB 저장(로그) 기능 추가    | Node-RED에서 이벤트 발생 시 SQLite에 기록하는 흐름 구성<br>`trash_events`(또는 유사 테이블) 중심으로 기록 항목(팀/무게/점수/시간 등) 정의<br>DB 저장 결과를 Dashboard에 간단히 표시(누적 점수/최근 기록 등)        |
-| 5주차 | 카메라 분류 연동 구상 및 테스트        | USB 카메라 입력 처리 및 “분류 결과(class/confidence)”를 MQTT로 전달하는 구조 시도<br>Node-RED에서 이미지 분류 결과를 게임 로직/DB 저장과 연결하는 방향 정리                                         |
-| 6주차 | 통합 안정화 & 최종 동작 검증         | Python 가상환경(venv) 정리, 실행 방식 표준화<br>센서→MQTT→Node-RED→DB/UI 전체 파이프라인 테스트 반복<br>임계값/영점/스코어 등 파라미터 조정으로 오작동 줄이고 데모 품질 개선                                 |
+| 5주차 | 카메라 분류 연동 구상 및 테스트        | USB 카메라 입력 처리 및 분류 결과(class/confidence)를 MQTT로 전달하는 구조 시도<br>Node-RED에서 이미지 분류 결과를 게임 로직/DB 저장과 연결하는 방향 정리                                         |
+| 6주차 | 통합 안정화 & 최종 동작 검증         | 카메라 센서 구동<br> Python 가상환경(venv) 정리, 실행 방식 표준화<br>센서→MQTT→Node-RED→DB/UI 전체 파이프라인 테스트 반복<br>임계값/영점/스코어 등 파라미터 조정으로 오작동 줄이고 데모 품질 개선                                 |
 
 
 
