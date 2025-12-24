@@ -336,16 +336,143 @@ https://github.com/user-attachments/assets/297fcd19-6825-4331-8b81-40ffd942d164
 
 ## 9. 문제 해결(트러블슈팅)
 
-| 이슈         | 원인              | 해결                            |
-| ---------- | --------------- | ----------------------------- |
-| 이벤트 중복 트리거 | 무게가 유지될 때 반복 판정 | 상승 순간 1회 조건으로 제한              |
-| 버튼이 반응 없음  | 배선/핀/풀업 설정 문제   | 테스트 코드로 0/1 확인 후 수정           |
-| DB 저장 실패   | 경로/권한/노드 설정 문제  | DB 절대경로 고정, 노드 설정 점검          |
-| 카메라 인식 실패  | 디바이스 점유/경로 불일치  | `/dev/video0` 확인 및 점유 프로세스 점검 |
+### 0) Mosquitto(MQTT) 설치가 안 되거나 서비스가 실행되지 않음
 
-#### 오류 로그/해결 전후 화면
+* **증상**
 
-* “보고서 점수” 목적이면 1장만 넣어도 충분히 설득력 있어
+  * `mosquitto: command not found`
+  * `Failed to start mosquitto.service`
+  * Node-RED에서 MQTT 연결 상태가 계속 disconnected
+* **원인**
+
+  * 패키지 미설치/저장소 갱신 안 됨
+  * 서비스가 비활성화/중지 상태
+  * 설정 파일 오류로 브로커가 부팅에 실패
+* **해결**
+
+  * 설치/업데이트:
+
+    * `sudo apt update`
+    * `sudo apt install -y mosquitto mosquitto-clients`
+  * 서비스 상태 확인 및 실행:
+
+    * `sudo systemctl status mosquitto`
+    * `sudo systemctl start mosquitto`
+    * `sudo systemctl enable mosquitto`
+  * 브로커 동작 테스트(로컬 pub/sub):
+
+    * 터미널1: `mosquitto_sub -t "test/topic"`
+    * 터미널2: `mosquitto_pub -t "test/topic" -m "hello"`
+* **재발 방지**
+
+  * “설치 → 서비스 enable → pub/sub 테스트 → Node-RED 연결” 순서로 체크리스트화
+
+### 0-1) MQTT는 설치됐는데 Node-RED/Python이 접속을 못 함 (Connection Refused)
+
+* **증상**
+
+  * `Connection refused`, `Not authorized`, `Socket error`
+  * Node-RED MQTT 노드가 빨간색(연결 실패)
+* **원인**
+
+  * 브로커 주소/포트 오입력(기본 1883)
+  * 브로커가 다른 IP에 떠 있는데 `localhost`로 잘못 연결
+  * 방화벽/네트워크 문제, 혹은 인증 설정(사용자/비번) 불일치
+* **해결**
+
+  * 브로커 실행 여부 먼저 확인: `sudo systemctl status mosquitto`
+  * 접속 정보 점검:
+
+    * 같은 Pi 안에서면 `host=localhost`, `port=1883`
+    * 다른 장치에서면 `host=<raspberrypi_ip>`, `port=1883`
+  * 토픽 수신으로 네트워크 확인:
+
+    * Pi에서 `mosquitto_sub -h <broker_ip> -t "projectB/#" -v`
+* **재발 방지**
+
+  * 브로커 IP를 고정(또는 hostname 사용)하고, Node-RED의 broker 설정을 프로젝트 문서에 명시
+
+### 0-2) 토픽은 날아오는데 데이터가 섞이거나 중복 수신됨
+
+* **증상**
+
+  * 같은 이벤트가 여러 번 처리되거나, 다른 센서 값이 같은 흐름으로 들어옴
+* **원인**
+
+  * 토픽 네이밍이 모호하거나 와일드카드(`projectB/#`) 수신 뒤 분기 처리가 없음
+  * retained 메시지/중복 publish로 인해 “이전 값”이 다시 들어옴
+* **해결**
+
+  * 토픽을 역할별로 명확히 분리 유지:
+
+    * `projectB/loadcell`, `projectB/buttons`, `projectB/camera`
+  * Node-RED에서 토픽 기준 스위치(switch) 노드로 분기
+  * 필요 시 retained 옵션 사용 여부 점검(테스트 때는 retained 끄는 편이 안전)
+* **재발 방지**
+
+  * “토픽 설계 규칙”을 보고서에 고정하고, Node-RED Flow에서 토픽별 처리 경로를 분리
+### 1) `ModuleNotFoundError: No module named 'hx711'`
+
+* **원인:** 시스템 파이썬과 venv 파이썬 환경이 달라 라이브러리가 다른 곳에 설치됨
+* **해결:** 프로젝트에서 사용하는 파이썬(venv)을 고정하고 그 환경에 hx711 설치
+
+  * 예: `~/venv_projectb/bin/python -m pip install hx711`
+* **재발 방지:** 실행도 항상 `~/venv_projectb/bin/python script.py`로 통일
+
+### 2) 영점 조절이 끝나지 않는 것처럼 보임 / 값이 불안정
+
+* **원인:** HX711 초기 안정화 시간 필요, 배선/접지/노이즈 영향, 캘리브레이션 미완
+* **해결:**
+
+  * 초기화 직후 몇 회 값 버리고 median/average로 필터링
+  * 센서 고정/배선 정리, 전원 안정화
+  * 영점(Zero offset) 재측정 후 캘리브레이션 값 재설정
+* **재발 방지:** 데모 전 `무게 0 상태 안정화 → 영점 확인` 절차 루틴화
+
+### 3) `RuntimeWarning: This channel is already in use`
+
+* **원인:** HX711 GPIO 채널이 중복 초기화되거나 이전 프로세스가 GPIO를 점유한 상태
+* **해결:**
+
+  * 실행 중인 파이썬 프로세스 종료 후 재시작
+  * 필요 시 GPIO warnings off 또는 초기화 코드 정리
+* **재발 방지:** 스크립트 중복 실행 방지(서비스/자동 실행 설정 시 특히 주의)
+
+### 4) threshold 이벤트가 너무 자주/너무 늦게 트리거됨
+
+* **원인:** 임계값이 환경에 맞지 않거나, 노이즈로 순간값이 튐
+* **해결:**
+
+  * threshold를 30g → 10g 등으로 조정(환경 맞춤 튜닝)
+  * `연속 N회 이상 초과 시 이벤트` 같은 조건 추가
+  * eventTriggered를 일정 시간 쿨다운 처리(중복 이벤트 방지)
+* **재발 방지:** threshold 값과 필터링 규칙을 보고서에 `튜닝 파라미터`로 명시
+
+### 5) Node-RED에서 데이터는 보이는데 DB 저장이 누락됨
+
+* **원인:** SQL 쿼리/테이블명 불일치(`trash_events` 등), payload 필드 누락, 트리거 조건 미충족
+* **해결:**
+
+  * SQLite에 `.tables`, `.schema`로 테이블 존재 확인
+  * Debug로 msg.payload 구조 확인 후 SQL 파라미터 매핑 수정
+  * 이벤트 조건(임계값/팀선택 여부)을 먼저 만족시키도록 Flow 순서 점검
+* **재발 방지:** DB 저장 직전 노드에 Debug(또는 status) 고정 배치
+
+### 6) 구조도/위키에서 다이어그램(mermaid) 렌더링 오류
+
+* **원인:** mermaid 문법 충돌(괄호/특수문자/라벨 처리)
+* **해결:** 라벨을 따옴표로 감싸고, 노드 이름을 단순화하거나 diagrams.net/Eraser로 대체
+* **재발 방지:** 아키텍처는 이미지(SVG), 흐름은 mermaid로 역할 분리
+
+#### 예시 사진) 오류 로그/해결 전후 화면
+
+* 라즈베리파이와 로드셀 및 SQlite 사용 중 문제 발생<br>
+<img width="590" height="422" alt="11  문제발생" src="https://github.com/user-attachments/assets/1bb53b0b-a022-440c-b46f-aa854252c637" /><br>
+
+* MQTT 도입으로 해결 <br>
+<img width="602" height="743" alt="17  가짜 데이터로 잘 돌아가는지 확인함" src="https://github.com/user-attachments/assets/eedc6aad-c449-40b5-af07-5fb5226d4ca0" />
+
+
 
 ---
 
