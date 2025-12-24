@@ -243,7 +243,8 @@ https://github.com/user-attachments/assets/5bc66403-9e06-4774-a18c-a5ff7a9c1428
 <img src="https://github.com/user-attachments/assets/500c9a73-fe62-4247-903d-20ccdee27ec8" width="700" /><br>
 
 ### 5.4.3 Toast 팝업이란
-## 토스트(팝업) 알림에 사용된 핵심 노드
+
+**토스트(팝업) 알림에 사용된 핵심 노드**<br>
 
 * **`ui_toast`** : `msg.payload`를 토스트(또는 OK/Cancel 다이얼로그)로 띄우는 노드. `msg.topic`이 있으면 제목으로 사용 가능.<br>
   *(참고: node-red-dashboard는 2024-06-27 이후 deprecated 안내가 있음)*
